@@ -46,6 +46,7 @@ import { AlertPage } from './pages/AlertPage';
 import { FontComparePage } from './pages/FontComparePage';
 import { TextShiftPage } from './pages/TextShiftPage';
 import { DrawerPage } from './pages/DrawerPage';
+import { SheetPage } from './pages/SheetPage';
 import { PageNavPage } from './pages/PageNavPage';
 import { PageNavTablePage } from './pages/PageNavTablePage';
 import { FileUploaderPage } from './pages/FileUploaderPage';
@@ -275,6 +276,7 @@ const SideNav = () => {
       { key: 'comp-popover', label: "PopOver", path: '/components/popover' },
       { key: 'comp-progress-bar', label: "Progress Bar", path: '/components/progress-bar' },
       { key: 'comp-select', label: "Select", path: '/components/select' },
+      { key: 'comp-sheet', label: "Sheet", path: '/components/sheet' },
       { key: 'comp-skeleton', label: "Skeleton", path: '/components/skeleton' },
       { key: 'comp-snackbar', label: "Snackbar", path: '/components/snackbar' },
       { key: 'comp-switch', label: "Switch", path: '/components/switch' },
@@ -408,6 +410,7 @@ const App = () => {
                   <Route path="badge" element={<BadgePage/>}/>
                   <Route path="button-group" element={<ButtonGroupPage/>}/>
                   <Route path="drawer" element={<DrawerPage/>}/>
+                  <Route path="sheet" element={<SheetPage/>}/>
                   <Route path="number-spinner" element={<NumberSpinnerPage/>}/>
                   <Route path="switch" element={<SwitchPage/>}/>
                   <Route path="checkbox" element={<CheckboxPage/>}/>

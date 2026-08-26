@@ -1,0 +1,125 @@
+@layer components {
+    /* sheet.css — draggable bottom sheet, scoped to its container.
+
+       No portal: it is `position: absolute`, so it fills the width of the
+       nearest positioned ancestor. By default nothing covers the content behind
+       it, which stays interactive; the optional scrim below opts into modal
+       behaviour instead. */
+
+    /* Only present when `scrim` is set and the sheet is above its lowest snap
+       point. Absolute like the sheet, so it dims the sheet's own container
+       rather than the whole viewport. */
+    .sheet-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 4; /* under the sheet, over the content */
+        background: var(--color-sheet-scrim, rgba(0, 0, 0, 0.45));
+        animation: sheet-scrim-in 180ms ease;
+    }
+
+    @keyframes sheet-scrim-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        background: var(--color-sheet-bg, var(--color-surface, #222));
+        border-top: 1px solid var(--color-line, rgba(222, 220, 209, 0.15));
+        border-radius: var(--radius-sheet, 0.75rem) var(--radius-sheet, 0.75rem) 0 0;
+        box-shadow: 0 -18px 40px -20px rgba(0, 0, 0, 0.65);
+
+        /* The safe-area inset deliberately does NOT live here. Preflight sets
+           `box-sizing: border-box`, so padding on this element comes out of the
+           height the component sets — which means a sheet told to be 0px tall
+           still renders as tall as the inset. On a gesture-nav phone that is a
+           strip that cannot be swiped away, while a desktop (inset 0) dismisses
+           fine. The inset goes on the body instead, below. */
+        box-sizing: border-box;
+
+        transition: height 220ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* While a finger is down the height comes straight from the pointer, so any
+       transition would lag the drag behind it. */
+    .sheet.sheet-dragging {
+        transition: none;
+    }
+
+    /* The drag surface. `touch-action: none` is load-bearing — without it the
+       browser claims the vertical gesture for scrolling and pointermove stops
+       firing mid-drag. */
+    .sheet-header {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 1rem 0.5rem;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .sheet-dragging .sheet-header {
+        cursor: grabbing;
+    }
+
+    .sheet-grab {
+        flex: none;
+        width: 36px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--color-line-strong, var(--color-line, rgba(222, 220, 209, 0.35)));
+    }
+
+    /* Collapsed summary line. Always in the DOM so the header keeps one height
+       at every snap point — the lowest point is floored at that height, and a
+       peek that unmounted would drop the floor to the bare grab handle. */
+    .sheet-peek {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Expanded, the summary line is hidden but still laid out: the lowest snap
+       point is floored at the header's collapsed height, and a peek removed
+       from layout would drop that floor to the bare grab handle. `height: 0` +
+       `overflow: hidden` keeps its natural height measurable (scrollHeight)
+       while it takes no space. */
+    .sheet:not([data-collapsed='true']) .sheet-peek {
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .sheet-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        /* Stops a scroll that reaches the end of the body from chaining to the
+           page behind the sheet. */
+        overscroll-behavior: contain;
+        /* Clears the home indicator on gesture-nav phones. Here rather than on
+           .sheet so it never eats into the height the component sets. */
+        padding: 0 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* At the peek the body is clipped behind the strip — hide it outright so it
+       neither shows through nor takes tab focus. The attribute tracks the LIVE
+       height (set in JS), so this also holds mid-drag: a downward pull at the
+       floor keeps the body hidden instead of flashing the grid through the
+       peek, and an upward pull reveals it as soon as the sheet actually grows. */
+    .sheet[data-collapsed='true'] .sheet-body {
+        visibility: hidden;
+    }
+}

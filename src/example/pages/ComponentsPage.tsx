@@ -36,6 +36,7 @@ const components: ComponentEntry[] = [
   { label: 'PopOver', path: '/components/popover', icon: <MessageSquare size={16} />, description: 'Floating content panels' },
   { label: 'Progress Bar', path: '/components/progress-bar', icon: <BarChart3 size={16} />, description: 'Progress indicators' },
   { label: 'Select', path: '/components/select', icon: <ChevronsUpDown size={16} />, description: 'Dropdown select menus' },
+  { label: 'Sheet', path: '/components/sheet', icon: <GalleryHorizontalEnd size={16} />, description: 'Draggable bottom sheet with snap points' },
   { label: 'Skeleton', path: '/components/skeleton', icon: <Clock size={16} />, description: 'Loading placeholders' },
   { label: 'Snackbar', path: '/components/snackbar', icon: <MessageSquare size={16} />, description: 'Toast notifications' },
   { label: 'Switch (Toggle)', path: '/components/switch', icon: <ToggleLeft size={16} />, description: 'Toggle switch controls' },
