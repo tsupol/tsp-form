@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NumberSpinner } from '../../components/NumberSpinner';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const scales = ['xs', 'sm', 'md', 'lg'] as const;
 
@@ -15,6 +16,7 @@ export function NumberSpinnerPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="NumberSpinner" />
       <div className="grid gap-6 max-w-[900px]">
         <h1 className="heading-1">NumberSpinner</h1>
         <p className="text-subtle">

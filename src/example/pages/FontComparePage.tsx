@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Button } from '../../components/Button';
 import { Badge } from '../../components/Badge';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const googleFonts = [
   { family: 'Inter', query: 'Inter:opsz,wght@14..32,100..900' },
@@ -47,6 +48,7 @@ export function FontComparePage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Font Comparison" />
       <h1 className="heading-1 mb-2">Font Comparison</h1>
       <p className="text-subtle mb-6">Each section shows the same component in every font.</p>
 

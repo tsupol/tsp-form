@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { type ColumnDef, type SortingState } from '../../components/DataTable';
 import { DataTable, DataTableColumnHeader } from '../../components/DataTable';
 import { Badge } from '../../components/Badge';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 // ── Fake server dataset (500 products) ──────────────────────────────
 
@@ -102,6 +103,7 @@ export const ServerPaginationPage = () => {
 
   return (
     <div className="page-content h-dvh max-h-dvh max-w-[64rem] flex flex-col overflow-hidden">
+      <ExamplePageHeader title="Server-Side Pagination" />
       <h1 className="heading-1 mb-2 flex-none">Server-Side Pagination</h1>
       <p className="text-subtle mb-4 flex-none">
         DataTable receives only the current page of data. Controlled <code>pageIndex</code> and

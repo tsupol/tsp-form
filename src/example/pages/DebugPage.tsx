@@ -1,3 +1,5 @@
+import { ExamplePageHeader } from '../ExamplePageHeader';
+
 export function DebugPage() {
   const rotateClasses = [
     ['rotate-0', 0],
@@ -20,6 +22,7 @@ export function DebugPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Debug" />
       <div className="grid gap-4">
         <h1 className="heading-1">Debug</h1>
         <p className="text-subtle">Tailwind CSS class debugging playground.</p>

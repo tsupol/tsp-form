@@ -6,6 +6,7 @@ import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
 import { Input } from '../../components/Input';
 import { LabeledCheckbox } from '../../components/LabeledCheckbox';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const presetOptions = [
   { value: 'thumbnail', label: 'Thumbnail (150px)' },
@@ -135,6 +136,7 @@ export function ImageUploaderPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Image Uploader" />
       <div className="grid gap-6 max-w-[800px]">
         <h1 className="heading-1">Image Uploader</h1>
 

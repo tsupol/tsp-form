@@ -2,12 +2,14 @@ import '../../styles/alert.css';
 import { useSnackbarContext } from '../../context/SnackbarContext';
 import { Button } from '../../components/Button';
 import { Info, CheckCircle, AlertTriangle, XCircle } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 export function AlertPage() {
   const { addSnackbar } = useSnackbarContext();
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Alert" />
       <div className="grid gap-4">
         <h1 className="heading-1">Alert</h1>
         <p className="text-subtle">CSS-only alert classes for inline messages and snackbar content.</p>

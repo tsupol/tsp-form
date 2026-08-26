@@ -3,6 +3,7 @@ import { Carousel } from '../../components/Carousel';
 import { ImageZoomPan } from '../../components/ImageZoomPan';
 import { LabeledCheckbox } from '../../components/LabeledCheckbox';
 import { Input } from '../../components/Input';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const sampleImages = [
   { bg: '#3b82f6', label: 'Slide 1 - Blue' },
@@ -42,6 +43,7 @@ export function CarouselPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Carousel" />
       <div className="grid gap-6 max-w-[800px]">
         <h1 className="heading-1">Carousel</h1>
 

@@ -6,6 +6,7 @@ import { InputDatePicker } from '../../components/InputDatePicker';
 import { InputDateRangePicker } from '../../components/InputDateRangePicker';
 import { NumberSpinner } from '../../components/NumberSpinner';
 import { Search, Calendar } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const selectOptions = [
   { value: 'option1', label: 'Option 1' },
@@ -40,6 +41,7 @@ export function FormSizesPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Form Control Sizes" />
       <div className="grid gap-6 max-w-[800px]">
         <h1 className="heading-1">Form Control Sizes</h1>
 

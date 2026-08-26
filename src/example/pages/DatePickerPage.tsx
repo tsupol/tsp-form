@@ -11,6 +11,7 @@ import {
   resolveDateRangePreset,
 } from '../../components/dateRangePresets';
 import { Calendar, Keyboard } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const endOfDay = (d: Date) =>
@@ -107,6 +108,7 @@ export function DatePickerPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Date Picker" />
       <div className="grid gap-6 max-w-[700px]">
         <h1 className="heading-1">Date Picker</h1>
 

@@ -1,5 +1,6 @@
 import { Badge } from '../../components/Badge';
 import { Check, X, AlertTriangle, Info, Star, Zap } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const colors = ['default', 'primary', 'secondary', 'success', 'danger', 'warning', 'info'] as const;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
@@ -7,6 +8,7 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 export function BadgePage() {
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Badge" />
       <div className="grid gap-4">
         <h1 className="heading-1">Badge</h1>
 

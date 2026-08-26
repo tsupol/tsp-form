@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Upload, FileText, X } from 'lucide-react';
 import { FileUploader, UploadedFile, FileRejection } from '../../components/FileUploader';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return bytes + ' B';
@@ -54,6 +55,7 @@ export function FileUploaderPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="File Uploader" />
       <div className="grid gap-6 max-w-[800px]">
         <h1 className="heading-1">File Uploader</h1>
 

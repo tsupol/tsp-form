@@ -4,6 +4,7 @@ import { PopOver } from '../../components/PopOver';
 import { Modal } from '../../components/Modal';
 import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const FRUITS = [
   'Apple', 'Apricot', 'Avocado',
@@ -128,6 +129,7 @@ export function InputPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Input" />
       <div className="grid gap-4 max-w-[500px]">
         <h1 className="heading-1">Input</h1>
 

@@ -20,6 +20,7 @@
 import { useState } from 'react';
 import { DataTable, type ColumnDef } from '../../components/DataTable';
 import { Badge } from '../../components/Badge';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 type Row = {
   id: string;
@@ -65,6 +66,7 @@ export function TableThemingPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Table theming" />
       <h1 className="heading-1 mb-1">Table theming</h1>
       <p className="text-subtle mb-6">
         Customize row colors per scope by overriding CSS custom properties. No

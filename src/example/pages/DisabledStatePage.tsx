@@ -15,6 +15,7 @@ import { FileUploader } from '../../components/FileUploader';
 import { ImageUploader } from '../../components/ImageUploader';
 import { Button } from '../../components/Button';
 import { Search } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const selectOptions = [
   { value: 'opt1', label: 'Option 1' },
@@ -44,6 +45,7 @@ export function DisabledStatePage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Disabled States" />
       <div className="grid gap-6 max-w-[900px]">
         <div className="flex items-center justify-between">
           <div>

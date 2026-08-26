@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MaskedInput } from '../../components/MaskedInput';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 // Thai phone rules:
 //   02-XXX-XXXX      — Bangkok landline (9 digits)
@@ -21,6 +22,7 @@ export function MaskedInputPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Masked Input" />
       <div className="grid gap-4 max-w-[500px]">
         <h1 className="heading-1">Masked Input</h1>
 

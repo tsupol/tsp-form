@@ -3,6 +3,7 @@ import { Select, type Option, type SelectItem } from '../../components/Select';
 import { Apple, Cherry, Grape, Citrus, Banana, Leaf, Globe, Star } from 'lucide-react';
 import { AsyncSelectSection } from '../custom-page-sections/AsyncSelectSection';
 import { UnstyledSelectSection } from '../custom-page-sections/UnstyledSelectSection';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const fruitOptions: Option[] = [
   { value: 'apple', label: 'Apple', icon: <Apple size={16} /> },
@@ -92,6 +93,7 @@ export function SelectPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Select" />
       <div className="grid gap-6 max-w-[600px]">
 
         {/* Basic */}

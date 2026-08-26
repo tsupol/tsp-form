@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { clsx } from 'clsx';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 type ComponentEntry = {
   label: string;
@@ -52,6 +53,7 @@ function ComponentsIndex() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Components" />
       <h1 className="heading-1 mb-1">Components</h1>
       <p className="text-subtle mb-6">Browse all available components.</p>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-3">

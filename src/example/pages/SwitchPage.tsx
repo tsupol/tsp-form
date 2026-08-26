@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Switch } from '../../components/Switch';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 export function SwitchPage() {
   const [checked, setChecked] = useState(false);
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Switch" />
       <div className="grid gap-4">
         <h1 className="heading-1">Switch</h1>
 

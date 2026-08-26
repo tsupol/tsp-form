@@ -2,6 +2,7 @@ import { useState, useCallback, MouseEvent } from 'react';
 import { PopOver } from '../../components/PopOver';
 import { MenuItem, MenuSeparator, SubMenu } from '../../components/Menu';
 import { Scissors, Copy, ClipboardPaste, Plus, Type, Image, Shapes, Square, Circle, Triangle, Table, PaintBucket, Bold, Italic, AlignLeft, AlignCenter, AlignRight, MousePointer2, Trash2, Command } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 interface MenuPosition {
   x: number;
@@ -28,6 +29,7 @@ export function ContextMenuPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Context Menu (Nested)" />
       <div className="grid gap-4">
         <div className="card space-y-4 w-full max-w-[700px]">
           <h1 className="heading-1 mb-2">Context Menu (Nested)</h1>

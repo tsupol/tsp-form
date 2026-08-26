@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ImageZoomPan, ImageZoomPanHandle } from '../../components/ImageZoomPan';
 import { Button } from '../../components/Button';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const LANDSCAPE = 'https://picsum.photos/id/1015/1600/900';
 const PORTRAIT = 'https://picsum.photos/id/1011/900/1200';
@@ -12,6 +13,7 @@ export function ImageZoomPanPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Image Zoom & Pan" />
       <div className="grid gap-6">
         <div>
           <h1 className="heading-1">Image Zoom &amp; Pan</h1>

@@ -8,6 +8,7 @@ import { Button } from '../../components/Button';
 import { PopOver } from '../../components/PopOver';
 import { MenuItem, MenuSeparator } from '../../components/Menu';
 import { Copy, Trash2, Eye, Ellipsis } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 // ── Basic Table data ────────────────────────────────────────────────
 
@@ -165,6 +166,7 @@ export const TablePage = () => {
 
   return (
     <div className="page-content max-w-[64rem]">
+      <ExamplePageHeader title="Table & DataTable" />
       <h1 className="heading-1 mb-8">Table & DataTable</h1>
 
       {/* ── Section 1: Basic Table ── */}

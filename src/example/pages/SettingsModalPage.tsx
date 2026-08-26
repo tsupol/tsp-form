@@ -4,6 +4,7 @@ import { PopOver } from '../../components/PopOver';
 import { ChevronRight, ChevronLeft, X, Bell, Shield, Palette, User, HelpCircle } from 'lucide-react';
 import { clsx } from 'clsx';
 import '../../styles/scroll.css';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 type NavPage = {
   id: string;
@@ -307,6 +308,7 @@ export function SettingsModalPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="iOS-Style Navigation Modal" />
       <div className="grid gap-4">
         <div className="card space-y-4 w-full max-w-[700px]">
           <h1 className="heading-1 mb-2">iOS-Style Navigation Modal</h1>

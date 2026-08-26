@@ -3,12 +3,14 @@ import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Select } from '../../components/Select';
 import { Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight, Plus, Trash2, Search } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 export function ButtonGroupPage() {
   const [currency, setCurrency] = useState<string | string[] | null>('USD');
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Button Group" />
       <div className="grid gap-4">
         <h1 className="heading-1">Button Group</h1>
 

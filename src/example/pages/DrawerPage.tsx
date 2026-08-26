@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Drawer } from '../../components/Drawer';
 import { Button } from '../../components/Button';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 
@@ -11,6 +12,7 @@ export const DrawerPage = () => {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Drawer" />
       <h1 className="heading-1 mb-1">Drawer</h1>
       <p className="text-subtle mb-6">Side panel that slides in from any edge. Uses ModalContext for backdrop, stacking, scroll lock, and escape key.</p>
 

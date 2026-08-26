@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Checkbox } from '../../components/Checkbox';
 import { LabeledCheckbox } from '../../components/LabeledCheckbox';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 export function CheckboxPage() {
   const [checked, setChecked] = useState(false);
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Checkbox" />
       <div className="grid gap-4">
         <h1 className="heading-1">Checkbox</h1>
 

@@ -4,6 +4,7 @@ import { Select } from '../../components/Select';
 import { Button } from '../../components/Button';
 import { Badge } from '../../components/Badge';
 import { Search, ChevronRight } from 'lucide-react';
+import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const selectOptions = [
   { value: 'option1', label: 'Option 1' },
@@ -18,6 +19,7 @@ export function TextShiftPage() {
 
   return (
     <div className="page-content">
+      <ExamplePageHeader title="Text Shift Adjusting" />
       <div className="grid gap-6 max-w-[900px]">
         <h1 className="heading-1">Text Shift Adjusting</h1>
         <p className="text-subtle">
