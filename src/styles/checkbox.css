@@ -20,6 +20,9 @@
     .checkbox-box {
         position: relative;
         margin-top: 0;
+        /* Fixed-size square: never let a long wrapping sibling label squeeze it
+           (flex-shrink defaults to 1 and shrinks below the set width). */
+        flex: none;
         width: 1.125rem;
         height: 1.125rem;
         border: 1.5px solid var(--color-line);
