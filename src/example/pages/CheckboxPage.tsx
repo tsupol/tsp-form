@@ -60,6 +60,33 @@ export function CheckboxPage() {
           </div>
         </section>
 
+        {/* Multi-line labels — the box stays on the first line and the text
+            wraps inside the row instead of pushing it wider. */}
+        <section>
+          <h3 className="heading-3 mb-3">Multi-line label</h3>
+          <div className="card flex flex-col gap-3" style={{ maxWidth: '32rem' }}>
+            <LabeledCheckbox
+              defaultChecked
+              label="Send me a summary of everything that happened while I was away, batched into one message each morning rather than a notification per event."
+            />
+            <LabeledCheckbox
+              label={
+                <>
+                  <span className="font-medium">Marketing emails</span>
+                  <span className="block text-subtle text-small">
+                    Occasional product news and offers. We keep these rare, and you can turn them
+                    off again at any time from this screen.
+                  </span>
+                </>
+              }
+            />
+            <LabeledCheckbox
+              disabled
+              label="Disabled, and long enough to wrap onto a second line so the alignment can be checked in that state too."
+            />
+          </div>
+        </section>
+
       </div>
     </div>
   );

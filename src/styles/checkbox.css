@@ -1,20 +1,63 @@
 @layer components {
+    /* Visually hidden, but deliberately NOT `position: absolute`.
+       Checkbox renders the input and the visible box as siblings of a fragment,
+       so unlike Switch (.switch) and Select (.select) there is no wrapper here
+       to carry `position: relative`. An absolutely positioned input therefore
+       resolves against the nearest positioned ancestor — usually none, i.e. the
+       viewport — so it keeps its natural document offset, escapes every
+       `overflow` clip between it and the root, and stretches
+       documentElement.scrollHeight far enough to reach it. Inside a scrolling
+       pane that shows up as a phantom whole-page scrollbar beside the pane's
+       own; measured in a consumer, 22 checkboxes below the fold took
+       scrollHeight from 1100 (the viewport) to 2017.
+       A 1px in-flow box clipped to nothing cannot escape any ancestor, still
+       takes focus and clicks, and stays adjacent to .checkbox-box for the
+       `+` sibling rules below. */
     .checkbox-hidden {
-        position: absolute;
+        /* Zero-size and out of flex flow, so it neither offsets the visible box
+           (a 1px flex item still collects the parent's `gap`) nor reserves a
+           column of its own. `position: fixed` is safe where `absolute` is not:
+           it resolves against the viewport by definition rather than by
+           accident, contributes nothing to any ancestor's scroll height, and
+           never moves the page. */
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 1px;
         height: 1px;
         padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
+        margin: 0;
         border-width: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
+    /* `align-items: flex-start` rather than `center`: a label long enough to
+       wrap would otherwise centre the box against the whole block, leaving it
+       floating beside the middle line. Aligned to the top it stays next to the
+       first line, which is where the eye expects it. The nudge below re-centres
+       it against that first line, since the box (1.125rem) is shorter than one
+       line of label text. */
     .labeled-checkbox {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 0.5rem;
+    }
+
+    /* Let a long label wrap instead of forcing the row wide: a flex item
+       defaults to `min-width: auto`, so without this it refuses to shrink past
+       its longest word and the row overflows its container. */
+    .labeled-checkbox > .form-option-label {
+        min-width: 0;
+    }
+
+    /* Centre the box on the FIRST line of the label, not on the block: half the
+       difference between one line of label text (1.4 × 0.875rem) and the box
+       (1.125rem). Only inside a LabeledCheckbox — a bare Checkbox has no label
+       to line up with. */
+    .labeled-checkbox > .checkbox-box {
+        margin-top: calc((var(--text-control--line-height, 1.4) * var(--text-control, 0.875rem) - 1.125rem) / 2);
     }
 
     .checkbox-box {
