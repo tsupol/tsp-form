@@ -33,7 +33,7 @@ export const Modal = ({
   const autoId = useId();
   const modalId = id ?? autoId;
   const modalHook = useModal(modalId);
-  const { registerOnClose, unregisterOnClose } = useModalContext();
+  const { registerOnClose, unregisterOnClose, closeModal } = useModalContext();
   const { isOpen, isTop, zIndex } = modalHook;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -45,7 +45,6 @@ export const Modal = ({
   const [closing, setClosing] = useState(false);
   const [visible, setVisible] = useState(false);
   const mountNodeRef = useRef<HTMLElement | null>(null);
-  const prevOpenRef = useRef<boolean>(open);
   const prevIsOpenRef = useRef<boolean>(false);
   const mouseDownTargetRef = useRef<EventTarget | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -67,19 +66,25 @@ export const Modal = ({
     };
   }, [modalId]);
 
-  // Sync open state with modal context
+  // Sync open state with modal context. This reconciles the stack to the
+  // `open` prop on every run (not only when the prop changes), so a Modal that
+  // mounts with `open` already true still joins the stack, and StrictMode's
+  // mount → unmount → mount replay lands in the right state.
   useEffect(() => {
-    // Only sync if the open prop actually changed
-    if (prevOpenRef.current !== open) {
-      prevOpenRef.current = open;
-
-      if (open && !isOpen) {
-        modalHook.open();
-      } else if (!open && isOpen) {
-        modalHook.close();
-      }
+    if (open && !isOpen) {
+      modalHook.open();
+    } else if (!open && isOpen) {
+      modalHook.close();
     }
   }, [open, isOpen, modalHook.open, modalHook.close]);
+
+  // Leave the stack on unmount. Without this, a Modal torn down while open
+  // (parent re-keyed, route change, conditional render flipped) leaves its id
+  // on the stack forever: the shared backdrop stays up at full opacity over a
+  // page with no dialog on it, and nothing can dismiss it.
+  useEffect(() => {
+    return () => closeModal(modalId);
+  }, [modalId, closeModal]);
 
   // Detect isOpen transition during render so closing is set before shouldRender check
   if (prevIsOpenRef.current && !isOpen && !closing) {
