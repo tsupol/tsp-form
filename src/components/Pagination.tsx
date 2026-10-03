@@ -125,7 +125,10 @@ export const Pagination = ({
   const effectiveSiblingCount = siblingCount != null ? Math.min(siblingCount, autoSiblingCount) : autoSiblingCount;
 
   const paginationRange = useMemo(() => {
-    const totalPageNumbers = effectiveSiblingCount + 5; // siblingCount + firstPage + lastPage + currentPage + 2*DOTS
+    // Siblings on BOTH sides + firstPage + lastPage + currentPage + 2*DOTS. Counting
+    // the siblings once let a wide pager through to the cases below with more
+    // slots than pages, and it listed page numbers past the last one.
+    const totalPageNumbers = 2 * effectiveSiblingCount + 5;
 
     // Case 1: If the number of pages is less than the page numbers we want to show
     if (totalPageNumbers >= totalPages) {
