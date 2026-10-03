@@ -285,7 +285,7 @@
     --color-link: #1d4ed8;
 
     --color-surface: #fcfbf8;
-    --color-surface-hover: #e8e8ec;
+    --color-surface-hover: #f1f0ec;
     --color-surface-shallow: #f5f4ee;
     --color-surface-elevated: #ffffff;
     --color-select-highlight: #e8e8ec;
@@ -341,6 +341,12 @@
     /* table header band — a step darker than the page; rows hover in a faint warm tint */
     --color-table-header-bg: var(--color-surface-shallow);
     --color-table-row-hover: rgba(21, 21, 20, 0.04);
+
+    /* page numbers — same faint warm tints as the menu items, no cold grey box */
+    --color-pagination-hover-bg: var(--color-item-hover-bg);
+    --color-pagination-active-bg: var(--color-item-active-bg);
+    --color-pagination-active-border: transparent;
+    --color-pagination-active-hover-bg: #dddcd8;
 
     --color-item-bg: transparent;
     --color-item-fg: #333;
