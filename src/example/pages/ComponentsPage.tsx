@@ -78,15 +78,15 @@ function ComponentNav() {
   const location = useLocation();
 
   return (
-    <nav className="hidden lg:block w-56 shrink-0 border-r border-line overflow-y-auto better-scroll py-2 fixed top-0 h-dvh">
+    <nav className="hidden lg:flex flex-col gap-0.5 w-56 shrink-0 border-r border-line overflow-y-auto better-scroll p-2 fixed top-0 h-dvh">
       {components.map((c) => (
         <button
           key={c.path}
           className={clsx(
-            'flex items-center gap-2 w-full px-4 py-2 text-sm text-left cursor-pointer transition-colors',
+            'flex items-center gap-2 w-full px-2 py-2 rounded-md text-sm text-left cursor-pointer transition-colors',
             location.pathname === c.path
-              ? 'bg-primary/10 text-primary-fg font-medium'
-              : 'hover:bg-surface-hover'
+              ? 'bg-item-active-bg text-item-active-fg font-medium'
+              : 'text-item-fg hover:bg-item-hover-bg hover:text-item-hover-fg'
           )}
           onClick={() => navigate(c.path)}
         >

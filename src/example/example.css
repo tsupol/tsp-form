@@ -239,6 +239,8 @@
     /* pagination */
     --color-pagination-border: transparent;
     --color-pagination-bg: transparent;
+    /* unselected page numbers, arrows and the row count sit back; the current page keeps full strength */
+    --color-pagination-fg: var(--color-subtler);
     --color-pagination-hover-bg: var(--color-button-ghost-hover-bg, var(--color-surface-elevated));
     --color-pagination-hover-fg: var(--color-button-ghost-hover-fg, var(--color-fg));
     --color-pagination-hover-border: transparent;
@@ -260,6 +262,8 @@
        Consumers override any of these on any ancestor scope — :root for
        project-wide, an inline style on a wrapper for per-section, or a
        className for a themed group. See example/pages/TableThemingPage.tsx. */
+    /* header band — a step off the page so the header reads as a header */
+    --color-table-header-bg: var(--color-surface);
     --color-table-row-tint: var(--color-primary);
     --color-table-row-bg: transparent;
     --color-table-row-hover: color-mix(in srgb, var(--color-table-row-tint) 6%, transparent);
@@ -273,16 +277,16 @@
 [data-theme="light"] {
     --color-fg: #1c2024;
     --color-fg-contrast: #ffffff;
-    --color-bg: #f3f3f6;
+    --color-bg: #faf9f5;
     --color-bg-contrast: #1c2024;
 
-    --color-line: rgba(0, 0, 0, 0.12);
-    --color-line-subtle: rgba(0, 0, 0, 0.09);
+    --color-line: rgba(26, 26, 26, 0.12);
+    --color-line-subtle: rgba(26, 26, 26, 0.1);
     --color-link: #1d4ed8;
 
-    --color-surface: #f9f9fb;
+    --color-surface: #fcfbf8;
     --color-surface-hover: #e8e8ec;
-    --color-surface-shallow: #f0f0f3;
+    --color-surface-shallow: #f5f4ee;
     --color-surface-elevated: #ffffff;
     --color-select-highlight: #e8e8ec;
 
@@ -332,19 +336,23 @@
     --color-button-ghost-hover-fg: #1c2024;
 
     /* side menu */
-    --color-side-menu-bg: #f0f0f3;
+    --color-side-menu-bg: #faf9f5;
+
+    /* table header band — a step darker than the page; rows hover in a faint warm tint */
+    --color-table-header-bg: var(--color-surface-shallow);
+    --color-table-row-hover: rgba(21, 21, 20, 0.04);
 
     --color-item-bg: transparent;
     --color-item-fg: #333;
     --color-item-border: transparent;
 
-    --color-item-hover-bg: #e0e1e6;
+    --color-item-hover-bg: rgba(21, 21, 20, 0.06);
     --color-item-hover-fg: #1c2024;
-    --color-item-hover-border: #e0e1e6;
+    --color-item-hover-border: transparent;
 
-    --color-item-active-bg: #d9d9e0;
+    --color-item-active-bg: rgba(21, 21, 20, 0.1);
     --color-item-active-fg: #1c2024;
-    --color-item-active-border: #d9d9e0;
+    --color-item-active-border: transparent;
 
     /* snackbar */
     --color-snackbar-bg: #ffffff;
