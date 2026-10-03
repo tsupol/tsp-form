@@ -180,6 +180,9 @@
     --color-text: var(--color-fg);
     --color-bg: transparent;
     --color-border: var(--color-button-outline-border, var(--color-line));
+    /* Own hover token: an outline button has no fill to stand against, so it can
+       hover as lightly as a menu item; falls back to the default button's hover. */
+    --color-bg-hover: var(--color-button-outline-hover-bg, var(--color-button-default-hover-bg, var(--color-fg)));
 }
 
 .btn-outline-primary {

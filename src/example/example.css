@@ -330,9 +330,11 @@
     --color-button-default-bg: #eeeef1;
     --color-button-default-border: #c4c6cf;
     --color-button-outline-border: #cdced6;
-    --color-button-default-hover-bg: #d9d9e0;
+    --color-button-default-hover-bg: #e3e2de;
     --color-button-default-hover-fg: #1c2024;
-    --color-button-ghost-hover-bg: #e0e1e6;
+    --color-button-ghost-hover-bg: #ecebe8;
+    /* outline hover matches the menu-item hover; the solid default button needs the stronger step above to show against its own fill */
+    --color-button-outline-hover-bg: #ecebe8;
     --color-button-ghost-hover-fg: #1c2024;
 
     /* side menu */
