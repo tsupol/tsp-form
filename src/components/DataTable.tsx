@@ -58,6 +58,30 @@ const InfoIcon = () => (
   </svg>
 );
 
+const CheckIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="data-table-footer-info-icon" aria-hidden>
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+// Row-count text for the footer. Digits and symbols only — no words — so it
+// reads the same in every language: "✓ 2 / 128" when rows can be selected,
+// otherwise the range on screen, "11–20 / 128".
+function FooterInfo({ selectedCount, totalRows, currentPage, pageSize }: {
+  selectedCount?: number;
+  totalRows: number;
+  currentPage: number;
+  pageSize: number;
+}) {
+  if (selectedCount != null) {
+    return <span className="data-table-footer-info-count"><CheckIcon />{selectedCount} / {totalRows}</span>;
+  }
+  if (totalRows === 0) return <span>0</span>;
+  const from = (currentPage - 1) * pageSize + 1;
+  const to = Math.min(currentPage * pageSize, totalRows);
+  return <span>{from}–{to} / {totalRows}</span>;
+}
+
 // ── Sort icons ──────────────────────────────────────────────────────
 
 const SortAscIcon = () => (
@@ -216,11 +240,7 @@ export function DataTableFooter({
           className="data-table-page-size-select"
         />
         <div className="data-table-footer-info">
-          {selectedCount != null ? (
-            <span>{selectedCount} of {totalRows} row(s) selected</span>
-          ) : (
-            <span>{totalRows} row(s)</span>
-          )}
+          <FooterInfo selectedCount={selectedCount} totalRows={totalRows} currentPage={currentPage} pageSize={pageSize} />
         </div>
       </div>
       <div className="data-table-footer-mobile">
@@ -235,15 +255,13 @@ export function DataTableFooter({
         >
           <div className="data-table-info-popover">
             <div className="data-table-info-popover-row-info">
-              {selectedCount != null
-                ? `${selectedCount} of ${totalRows} row(s) selected`
-                : `${totalRows} row(s)`}
+              <FooterInfo selectedCount={selectedCount} totalRows={totalRows} currentPage={currentPage} pageSize={pageSize} />
             </div>
             <MenuSeparator />
             {pageSizeOptions.map((s) => (
               <MenuItem
                 key={s}
-                label={`${s} per page`}
+                label={String(s)}
                 active={pageSize === s}
                 onClick={() => {
                   onPageSizeChange(s);
@@ -297,6 +315,13 @@ type DataTableBaseProps<TData> = {
   noResults?: ReactNode;
   className?: string;
   striped?: boolean;
+  /**
+   * Draw a thin rounded outline around the header and rows. The outline sits on
+   * the scroll frame, so it stays put while rows scroll under the sticky header;
+   * the pagination footer stays outside it. For a table standing on the page —
+   * leave it off for a list rail that already runs edge to edge between dividers.
+   */
+  outlined?: boolean;
   /**
    * Enable ArrowUp/ArrowDown keyboard navigation over the rows.
    *
@@ -381,6 +406,7 @@ export function DataTable<TData>({
   rowClassName,
   getRowProps,
   striped = false,
+  outlined = false,
   enableKeyboardNav = false,
   activeRowId: controlledActiveRowId,
   onActiveRowChange,
@@ -772,7 +798,7 @@ export function DataTable<TData>({
   };
 
   return (
-    <div className={clsx('data-table', className)}>
+    <div className={clsx('data-table', outlined && 'data-table-outlined', className)}>
       <div
         className="data-table-content better-scroll"
         // Freeform mode puts these on the body (which can own listbox

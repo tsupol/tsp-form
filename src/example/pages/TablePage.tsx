@@ -230,6 +230,7 @@ export const TablePage = () => {
           pageSizeOptions={[5, 10, 20]}
           globalFilter={globalFilter}
           onGlobalFilterChange={setGlobalFilter}
+          outlined
         />
 
         <h3 className="heading-4 mt-8 mb-2">Scrollable (fixed-height container)</h3>
@@ -245,6 +246,7 @@ export const TablePage = () => {
             enablePagination
             pageSize={10}
             pageSizeOptions={[5, 10, 15]}
+            outlined
           />
         </div>
       </section>

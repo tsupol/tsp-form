@@ -13,6 +13,27 @@
         padding-bottom: var(--spacing-8, 2rem);
     }
 
+    /* Outlined variant — the outline is on the scroll frame, not on the table
+       inside it, so the top edge and corners stay put while rows scroll. The
+       frame shrinks to the table when there are few rows (no empty box below
+       the last row) and the footer keeps its place at the bottom. */
+    .data-table-outlined .data-table-content {
+        flex: 0 1 auto;
+        padding-bottom: 0;
+        border: 1px solid var(--color-table-border, var(--color-line));
+        border-radius: var(--radius-data-table, var(--radius-control, 0.5rem));
+    }
+
+    .data-table-outlined .table-body .table-row:last-child,
+    .data-table-outlined .data-table-freeform-row:last-child {
+        border-bottom: 0;
+    }
+
+    .data-table-outlined .data-table-footer {
+        margin-top: auto;
+        padding-top: 0.75rem;
+    }
+
     .data-table-toolbar {
         display: flex;
         align-items: center;
@@ -77,10 +98,23 @@
         gap: 1rem;
     }
 
+    /* Same weight as the unselected page numbers beside it. */
     .data-table-footer-info {
         font-size: 0.8125rem;
-        color: var(--color-control-label);
+        color: var(--color-pagination-fg, var(--color-control-label));
         white-space: nowrap;
+    }
+
+    .data-table-footer-info-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .data-table-footer-info-icon {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex: none;
     }
 
     .data-table-page-size-select {
@@ -100,7 +134,7 @@
     .data-table-info-popover-row-info {
         padding: 0.375rem 0.75rem;
         font-size: 0.75rem;
-        color: var(--color-control-label);
+        color: var(--color-pagination-fg, var(--color-control-label));
         white-space: nowrap;
     }
 

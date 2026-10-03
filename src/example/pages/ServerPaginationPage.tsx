@@ -138,6 +138,7 @@ export const ServerPaginationPage = () => {
             setPageSize(ps);
           }}
           siblingCount={2}
+          outlined
           className="flex-1 min-h-0"
         />
       </section>
