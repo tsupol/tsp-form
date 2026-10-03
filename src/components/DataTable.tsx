@@ -58,15 +58,9 @@ const InfoIcon = () => (
   </svg>
 );
 
-const CheckIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="data-table-footer-info-icon" aria-hidden>
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
 // Row-count text for the footer. Digits and symbols only — no words — so it
-// reads the same in every language: "✓ 2 / 128" when rows can be selected,
-// otherwise the range on screen, "11–20 / 128".
+// reads the same in every language: "2 / 128" (ticked / total) when rows can
+// be selected, otherwise the range on screen, "11–20 / 128".
 function FooterInfo({ selectedCount, totalRows, currentPage, pageSize }: {
   selectedCount?: number;
   totalRows: number;
@@ -74,7 +68,7 @@ function FooterInfo({ selectedCount, totalRows, currentPage, pageSize }: {
   pageSize: number;
 }) {
   if (selectedCount != null) {
-    return <span className="data-table-footer-info-count"><CheckIcon />{selectedCount} / {totalRows}</span>;
+    return <span>{selectedCount} / {totalRows}</span>;
   }
   if (totalRows === 0) return <span>0</span>;
   const from = (currentPage - 1) * pageSize + 1;
