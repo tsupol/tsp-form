@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { Checkbox } from '../../components/Checkbox';
 import { LabeledCheckbox } from '../../components/LabeledCheckbox';
+import { Modal } from '../../components/Modal';
+import { Button } from '../../components/Button';
 import { ExamplePageHeader } from '../ExamplePageHeader';
 
 export function CheckboxPage() {
   const [checked, setChecked] = useState(false);
+  // Ask before changing: the click only opens a confirm box; the value flips
+  // on Confirm. The tick must keep showing the real value meanwhile.
+  const [reviewed, setReviewed] = useState(true);
+  const [asking, setAsking] = useState<boolean | null>(null);
 
   return (
     <div className="page-content">
@@ -34,6 +40,29 @@ export function CheckboxPage() {
               {checked ? 'Checked' : 'Unchecked'}
             </label>
           </div>
+        </section>
+
+        {/* Ask before changing — controlled, and onChange does NOT set the value:
+            it opens a confirm box. The tick follows `checked` only, so it stays
+            put while the box is open and after Cancel. */}
+        <section>
+          <h3 className="heading-3 mb-3">Ask before changing</h3>
+          <div className="card flex flex-col gap-2">
+            <LabeledCheckbox
+              label={reviewed ? 'Reviewed' : 'Not reviewed'}
+              checked={reviewed}
+              onChange={() => setAsking(!reviewed)}
+            />
+            <div className="text-small text-subtle">Value: {String(reviewed)}</div>
+          </div>
+          <Modal open={asking !== null} onClose={() => setAsking(null)} maxWidth="24rem" width="100%">
+            <div className="modal-header"><h2 className="modal-title">{asking ? 'Mark as reviewed?' : 'Remove the review mark?'}</h2></div>
+            <div className="modal-content"><p>The checkbox keeps its current tick until you confirm.</p></div>
+            <div className="modal-footer">
+              <Button variant="ghost" size="sm" onClick={() => setAsking(null)}>Cancel</Button>
+              <Button color="primary" size="sm" onClick={() => { setReviewed(!!asking); setAsking(null); }}>Confirm</Button>
+            </div>
+          </Modal>
         </section>
 
         {/* Disabled */}

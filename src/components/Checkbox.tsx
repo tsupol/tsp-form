@@ -31,7 +31,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     }, [controlledCheckedProp]); // Re-run if the controlled `checked` prop changes.
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-      setIsIconVisible(event.target.checked);
+      // Controlled: the tick follows the `checked` prop only. A parent that opens
+      // a confirm box instead of flipping its state must keep the tick showing.
+      if (controlledCheckedProp === undefined) setIsIconVisible(event.target.checked);
 
       onChange?.(event);
     };
@@ -72,7 +74,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           {/*{isIconVisible && (*/}
           {/*  <Check className="w-3 h-3 text-primary-contrast"/>*/}
           {/*)}*/}
-          {isIconVisible && (
+          {(controlledCheckedProp !== undefined ? !!controlledCheckedProp : isIconVisible) && (
             <Checkmark className="checkbox-mark"/>
           )}
         </div>
