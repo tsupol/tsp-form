@@ -1,0 +1,70 @@
+/* The slider as it shipped up to v0.11.0, kept only so SliderPage can show it next
+   to the new one on a real iPad. Delete together with OldSlider once the feel is agreed. */
+.old-slider {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.old-slider-input {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.old-slider-input::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--color-line);
+    border-radius: 3px;
+}
+
+.old-slider-input::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: var(--color-line);
+    border-radius: 3px;
+}
+
+.old-slider-fill {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 3px;
+    pointer-events: none;
+    transition: width 0.1s ease;
+    z-index: 1;
+}
+
+.old-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.old-slider-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

@@ -51,6 +51,7 @@ import { PageNavPage } from './pages/PageNavPage';
 import { PageNavTablePage } from './pages/PageNavTablePage';
 import { FileUploaderPage } from './pages/FileUploaderPage';
 import { NumberSpinnerPage } from './pages/NumberSpinnerPage';
+import { SliderPage } from './pages/SliderPage';
 import { SwitchPage } from './pages/SwitchPage';
 import { CheckboxPage } from './pages/CheckboxPage';
 import { MaskedInputPage } from './pages/MaskedInputPage';
@@ -278,6 +279,7 @@ const SideNav = () => {
       { key: 'comp-select', label: "Select", path: '/components/select' },
       { key: 'comp-sheet', label: "Sheet", path: '/components/sheet' },
       { key: 'comp-skeleton', label: "Skeleton", path: '/components/skeleton' },
+      { key: 'comp-slider', label: "Slider", path: '/components/slider' },
       { key: 'comp-snackbar', label: "Snackbar", path: '/components/snackbar' },
       { key: 'comp-switch', label: "Switch", path: '/components/switch' },
       { key: 'comp-table', label: "Table", path: '/components/table' },
@@ -412,6 +414,7 @@ const App = () => {
                   <Route path="drawer" element={<DrawerPage/>}/>
                   <Route path="sheet" element={<SheetPage/>}/>
                   <Route path="number-spinner" element={<NumberSpinnerPage/>}/>
+                  <Route path="slider" element={<SliderPage/>}/>
                   <Route path="switch" element={<SwitchPage/>}/>
                   <Route path="checkbox" element={<CheckboxPage/>}/>
                   <Route path="masked-input" element={<MaskedInputPage/>}/>

@@ -2,7 +2,7 @@ import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import {
   Box, FileText, MessageSquare, Columns3, GalleryHorizontalEnd,
   Eye, Clock, BarChart3, ChevronsUpDown, CalendarDays, ToggleLeft,
-  Table2, Type, MousePointerClick, Image, Upload, Hash,
+  Table2, Type, MousePointerClick, Image, Upload, Hash, SlidersHorizontal,
 } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { clsx } from 'clsx';
@@ -39,6 +39,7 @@ const components: ComponentEntry[] = [
   { label: 'Select', path: '/components/select', icon: <ChevronsUpDown size={16} />, description: 'Dropdown select menus' },
   { label: 'Sheet', path: '/components/sheet', icon: <GalleryHorizontalEnd size={16} />, description: 'Draggable bottom sheet with snap points' },
   { label: 'Skeleton', path: '/components/skeleton', icon: <Clock size={16} />, description: 'Loading placeholders' },
+  { label: 'Slider', path: '/components/slider', icon: <SlidersHorizontal size={16} />, description: 'Value picker built for touch' },
   { label: 'Snackbar', path: '/components/snackbar', icon: <MessageSquare size={16} />, description: 'Toast notifications' },
   { label: 'Switch (Toggle)', path: '/components/switch', icon: <ToggleLeft size={16} />, description: 'Toggle switch controls' },
   { label: 'Table', path: '/components/table', icon: <Table2 size={16} />, description: 'Data tables with sorting' },
@@ -78,7 +79,7 @@ function ComponentNav() {
   const location = useLocation();
 
   return (
-    <nav className="hidden lg:flex flex-col gap-0.5 w-56 shrink-0 border-r border-line overflow-y-auto better-scroll p-2 fixed top-0 h-dvh">
+    <nav className="hidden md:flex flex-col gap-0.5 w-56 shrink-0 border-r border-line overflow-y-auto better-scroll p-2 sticky top-0 h-dvh">
       {components.map((c) => (
         <button
           key={c.path}
@@ -107,9 +108,9 @@ export function ComponentsLayout() {
   }
 
   return (
-    <div>
+    <div className="flex">
       <ComponentNav />
-      <div className="lg:ml-56">
+      <div className="flex-1 min-w-0">
         <Outlet />
       </div>
     </div>
