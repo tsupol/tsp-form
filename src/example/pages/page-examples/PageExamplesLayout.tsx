@@ -1,6 +1,7 @@
 // Page-level left side nav for the Page Examples section.
 // Mirrors the consumer's InventoryLayout pattern: a thin column of icon links
-// + group separators, hidden below the `lg` breakpoint.
+// + group separators, hidden below the `md` breakpoint, where SideMenu's own
+// accordion takes over. From `md` up, disableFlyoutOnActive leaves only this nav.
 
 import type { ComponentType } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
@@ -22,7 +23,7 @@ export function PageExamplesLayout() {
   const location = useLocation();
   return (
     <div className="flex h-dvh">
-      <nav className="hidden lg:flex flex-col gap-1 shrink-0 w-50 border-r border-line p-4 pt-8">
+      <nav className="hidden md:flex flex-col gap-1 shrink-0 w-50 border-r border-line p-4 pt-8">
         {navItems.map((item, i) => {
           if (item.type === 'group') {
             return (
