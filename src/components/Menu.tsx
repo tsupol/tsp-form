@@ -1,4 +1,4 @@
-import { type ReactNode, useState, useRef, useCallback } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, useState, useRef, useCallback } from 'react';
 import { PopOver } from './PopOver';
 import { Chevron } from './Chevron';
 import clsx from 'clsx';
@@ -6,7 +6,8 @@ import '../styles/menu.css';
 
 /* ── MenuItem ─────────────────────────────────────────────────── */
 
-export type MenuItemProps = {
+/** Any other button attribute (aria-*, data-*, title…) goes onto the item's <button>. */
+export type MenuItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'children'> & {
   icon?: ReactNode;
   label: ReactNode;
   rightIcon?: ReactNode;
@@ -17,9 +18,10 @@ export type MenuItemProps = {
   className?: string;
 };
 
-export function MenuItem({ icon, label, rightIcon, onClick, danger, disabled, active, className }: MenuItemProps) {
+export function MenuItem({ icon, label, rightIcon, onClick, danger, disabled, active, className, ...rest }: MenuItemProps) {
   return (
     <button
+      {...rest}
       className={clsx(
         'menu-item',
         danger && 'menu-item-danger',
