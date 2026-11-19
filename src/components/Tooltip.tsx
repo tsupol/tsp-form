@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useLayoutEffect, ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useLayoutEffect, ReactNode, type CSSProperties, type FocusEvent } from 'react';
 import { createPortal } from 'react-dom';
 import '../styles/tooltip.css';
 
@@ -22,9 +22,13 @@ export const Tooltip = ({
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [position, setPosition] = useState<{ top: number; left: number; arrow?: number }>({ top: 0, left: 0 });
   const [actualPlacement, setActualPlacement] = useState(placement);
   const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
+  // Set by a press or Esc: the tooltip stays closed until the pointer leaves (or focus leaves),
+  // so it doesn't come straight back while the pointer is still on the trigger.
+  const dismissedRef = useRef(false);
+  const tooltipId = useId();
 
   const calculatePosition = () => {
     if (!triggerRef.current || !tooltipRef.current) return;
@@ -95,7 +99,13 @@ export const Tooltip = ({
       if (top < gap) top = gap;
     }
 
-    setPosition({ top, left });
+    // The arrow points at the trigger's middle, also when the box was pushed in from an edge
+    // (kept 8px from the box's ends so it never hangs off a rounded corner).
+    const arrow = finalPlacement === 'top' || finalPlacement === 'bottom'
+      ? Math.min(tooltipWidth - 8, Math.max(8, triggerRect.left + triggerRect.width / 2 - left))
+      : Math.min(tooltipHeight - 8, Math.max(8, triggerRect.top + triggerRect.height / 2 - top));
+
+    setPosition({ top, left, arrow });
     setActualPlacement(finalPlacement);
   };
 
@@ -120,28 +130,68 @@ export const Tooltip = ({
     };
   }, [isVisible]);
 
-  const handleMouseEnter = () => {
-    if (disabled) return;
+  // Esc closes it (the key still reaches the page, so a modal behind closes as usual).
+  useEffect(() => {
+    if (!isVisible) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') hide(true);
+    };
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
+  }, [isVisible]);
+
+  // While it shows, the wrapped element points at the tooltip (aria-describedby), so a screen
+  // reader reads the tooltip after the element's own name, e.g. an icon button's aria-label.
+  // It goes on the element itself, not the wrapper span: the description is read for the
+  // element that has focus. Ids the element already had are kept.
+  useEffect(() => {
+    const wrapper = triggerRef.current;
+    if (!isVisible || !wrapper) return;
+    const focused = wrapper.contains(document.activeElement) ? document.activeElement : null;
+    const target = (focused ?? wrapper.firstElementChild ?? wrapper) as Element;
+    const before = target.getAttribute('aria-describedby');
+    target.setAttribute('aria-describedby', before ? `${before} ${tooltipId}` : tooltipId);
+    return () => {
+      if (before) target.setAttribute('aria-describedby', before);
+      else target.removeAttribute('aria-describedby');
+    };
+  }, [isVisible, tooltipId]);
+
+  useEffect(() => () => clearTimeout(timeoutRef.current), []);
+
+  const show = () => {
+    if (disabled || dismissedRef.current) return;
+    clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
       setIsVisible(true);
     }, delay);
   };
 
-  const handleMouseLeave = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
+  const hide = (dismiss = false) => {
+    clearTimeout(timeoutRef.current);
+    if (dismiss) dismissedRef.current = true;
     setIsVisible(false);
+  };
+
+  const handleLeave = () => {
+    dismissedRef.current = false;
+    hide();
+  };
+
+  // Keyboard focus shows it; the focus a mouse press gives a button does not (:focus-visible).
+  const handleFocus = (e: FocusEvent) => {
+    if ((e.target as Element).matches?.(':focus-visible')) show();
   };
 
   return (
     <>
       <span
         ref={triggerRef}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onFocus={handleMouseEnter}
-        onBlur={handleMouseLeave}
+        onMouseEnter={show}
+        onMouseLeave={handleLeave}
+        onPointerDown={() => hide(true)}
+        onFocus={handleFocus}
+        onBlur={handleLeave}
         className="tooltip-trigger"
       >
         {children}
@@ -151,11 +201,13 @@ export const Tooltip = ({
         createPortal(
           <div
             ref={tooltipRef}
+            id={tooltipId}
             className={`tooltip tooltip-${actualPlacement} ${className}`}
             style={{
               top: position.top,
               left: position.left,
-            }}
+              ...(position.arrow != null ? { '--tooltip-arrow': `${position.arrow}px` } : {}),
+            } as CSSProperties}
             role="tooltip"
           >
             {content}

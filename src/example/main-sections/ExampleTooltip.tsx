@@ -1,7 +1,10 @@
+import { useState } from 'react';
+import { House, Maximize, Minus, Plus } from 'lucide-react';
 import { Tooltip } from '../../components/Tooltip';
 import { Button } from '../../components/Button';
 
 export function ExampleTooltip() {
+  const [edgeBar, setEdgeBar] = useState(false);
   return (
     <div className="page-content grid gap-4">
       <section>
@@ -25,6 +28,32 @@ export function ExampleTooltip() {
             </Tooltip>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h3 className="heading-3 mb-3">At the Screen Edge</h3>
+        <div className="card">
+          <p className="text-sm text-subtle mb-4">
+            When the tooltip would run off the screen, the box is pushed back in, and the arrow moves so it still points at the button it belongs to. Show the bar, then hover the buttons at its right end.
+          </p>
+          <Button variant="outline" onClick={() => setEdgeBar(v => !v)}>{edgeBar ? 'Hide the bar' : 'Show a bar at the bottom edge of the screen'}</Button>
+        </div>
+        {edgeBar && (
+          <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-end gap-1 h-11 px-1.5 bg-bg border-t border-line">
+            <Tooltip content="Zoom in, one step closer">
+              <Button variant="ghost" size="sm" startIcon={<Plus size={14} />} aria-label="Zoom in" />
+            </Tooltip>
+            <Tooltip content="Zoom out, one step further">
+              <Button variant="ghost" size="sm" startIcon={<Minus size={14} />} aria-label="Zoom out" />
+            </Tooltip>
+            <Tooltip content="Fit everything on the screen">
+              <Button variant="ghost" size="sm" startIcon={<House size={14} />} aria-label="Fit" />
+            </Tooltip>
+            <Tooltip content="Full screen (Esc to leave)">
+              <Button variant="ghost" size="sm" startIcon={<Maximize size={14} />} aria-label="Full screen" />
+            </Tooltip>
+          </div>
+        )}
       </section>
 
       <section>
