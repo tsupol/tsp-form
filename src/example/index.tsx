@@ -41,6 +41,7 @@ import { TablePage } from './pages/TablePage';
 import { TableThemingPage } from './pages/TableThemingPage';
 import { ButtonGroupPage } from './pages/ButtonGroupPage';
 import { BadgePage } from './pages/BadgePage';
+import { IconTextPage } from './pages/IconTextPage';
 import { ServerPaginationPage } from './pages/ServerPaginationPage';
 import { AlertPage } from './pages/AlertPage';
 import { FontComparePage } from './pages/FontComparePage';
@@ -267,6 +268,7 @@ const SideNav = () => {
       { key: 'comp-drawer', label: "Drawer", path: '/components/drawer' },
       { key: 'comp-file-uploader', label: "File Uploader", path: '/components/file-uploader' },
       { key: 'comp-form', label: "Form", path: '/components/form' },
+      { key: 'comp-icon-text', label: "IconText", path: '/components/icon-text' },
       { key: 'comp-image-uploader', label: "Image Uploader", path: '/components/image-uploader' },
       { key: 'comp-image-zoom-pan', label: "Image Zoom & Pan", path: '/components/image-zoom-pan' },
       { key: 'comp-input', label: "Input", path: '/components/input' },
@@ -410,6 +412,7 @@ const App = () => {
                   <Route path="table-theming" element={<TableThemingPage/>}/>
                   <Route path="alert" element={<AlertPage/>}/>
                   <Route path="badge" element={<BadgePage/>}/>
+                  <Route path="icon-text" element={<IconTextPage/>}/>
                   <Route path="button-group" element={<ButtonGroupPage/>}/>
                   <Route path="drawer" element={<DrawerPage/>}/>
                   <Route path="sheet" element={<SheetPage/>}/>

@@ -27,6 +27,7 @@ const components: ComponentEntry[] = [
   { label: 'Drawer', path: '/components/drawer', icon: <Columns3 size={16} />, description: 'Slide-in side panels' },
   { label: 'File Uploader', path: '/components/file-uploader', icon: <Upload size={16} />, description: 'File upload mechanics' },
   { label: 'Form', path: '/components/form', icon: <FileText size={16} />, description: 'Input, checkbox, radio, textarea' },
+  { label: 'IconText', path: '/components/icon-text', icon: <Type size={16} />, description: 'Icon and text on one line, no box' },
   { label: 'Image Uploader', path: '/components/image-uploader', icon: <Upload size={16} />, description: 'Image upload with preview' },
   { label: 'Image Zoom & Pan', path: '/components/image-zoom-pan', icon: <Image size={16} />, description: 'Pan, zoom, pinch image viewer' },
   { label: 'Input', path: '/components/input', icon: <FileText size={16} />, description: 'Text input with suggestions' },

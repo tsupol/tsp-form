@@ -1,0 +1,85 @@
+@layer components {
+
+/* Icon + text, centred like .badge but with no box. Size and colour follow the
+   surrounding text; everything is in em so text-xs / text-sm / text-base scale it. */
+.icon-text {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--icon-text-gap, 0.3em);
+    white-space: nowrap;
+    vertical-align: middle;
+    max-width: 100%;
+}
+
+/* Text — moved by --text-shift-y so the glyphs centre on the icon (same as .badge-content) */
+.icon-text-label {
+    align-self: center;
+    transform: translateY(var(--text-shift-y, 0px));
+}
+
+.icon-text-label:empty { display: none; }
+
+/* Icon slot */
+.icon-text-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-text-icon svg {
+    pointer-events: none;
+    width: var(--icon-text-icon-size, 1em);
+    height: var(--icon-text-icon-size, 1em);
+}
+
+/* Clickable icon — a real <button>, same box as the plain slot so nothing moves.
+   Dimmed until hovered so it reads as an action; the hit area reaches past the icon. */
+.icon-text-icon-btn {
+    position: relative;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 0.25em;
+    opacity: var(--icon-text-btn-opacity, 0.6);
+    transition: opacity 0.15s ease;
+}
+
+.icon-text-icon-btn::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--icon-text-hit-pad, 0.35em) * -1);
+}
+
+.icon-text-icon-btn:hover,
+.icon-text-icon-btn:focus-visible {
+    opacity: 1;
+}
+
+.icon-text-icon-btn:active svg {
+    transform: scale(0.88);
+}
+
+.icon-text-icon-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 0;
+}
+
+/* Truncation */
+.icon-text-truncate {
+    min-width: 0;
+}
+
+.icon-text-truncate .icon-text-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+} /* end @layer components */
