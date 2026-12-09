@@ -248,6 +248,10 @@
     /* Form field grid — standard container for form fields (not buttons) */
     .form-grid {
         display: grid;
+        /* One column as wide as the form, never wider: with the default `auto` track a
+           value that can't wrap (a Select's picked label) widened the whole form and the
+           modal scrolled sideways ("grid blowout"). A grid-cols-* utility still overrides. */
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
         padding-bottom: 1.75rem;
     }
