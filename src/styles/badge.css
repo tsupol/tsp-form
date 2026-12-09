@@ -17,9 +17,13 @@
     vertical-align: middle;
 }
 
-/* Content wrapper — handles text-shift-y without affecting icons */
+/* Content wrapper — handles text-shift-y without affecting icons.
+   --badge-text-top moves the words as a place in the layout, which the browser rounds
+   together with the badge; a theme sets it per size and [data-text] for its own font. */
 .badge-content {
     align-self: center;
+    position: relative;
+    top: var(--badge-text-top, 0px);
     transform: translateY(var(--text-shift-y, 0px));
 }
 
@@ -28,6 +32,8 @@
 /* Truncation label */
 .badge-label {
     align-self: center;
+    position: relative;
+    top: var(--badge-text-top, 0px);
     transform: translateY(var(--text-shift-y, 0px));
     overflow: hidden;
     text-overflow: ellipsis;
