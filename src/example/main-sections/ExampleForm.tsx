@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { FormErrorMessage } from '../../components/FormErrorSignal';
+import { FormErrorMessage, FormHint } from '../../components/FormErrorSignal';
 import { JsonPretty } from '../../components/JsonPretty';
 import { Select } from '../../components/Select';
 import { Button } from '../../components/Button';
@@ -98,6 +98,8 @@ export function ExampleForm() {
   // @ts-ignore
   // @ts-ignore
   return (
+    <>
+    <FormHintExample />
     <form onSubmit={handleSubmit(onSubmit)} className="page-content form-grid">
       <div className="flex flex-col">
         <label className="form-label" htmlFor="name">Name with Icon</label>
@@ -483,6 +485,172 @@ export function ExampleForm() {
         <JsonPretty data={submitData}/>
       </div>
     </form>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// FormHint: the one line under a field, when it is not (only) an error.
+// ---------------------------------------------------------------------------
+
+const POSTAL_CODES = ['10500', '10330', '50200', '11130'];
+const PROVINCES = ['กรุงเทพมหานคร', 'เชียงใหม่', 'เชียงราย', 'นนทบุรี', 'ปทุมธานี', 'สมุทรปราการ'];
+const DISTRICTS = ['บางรัก', 'ปทุมวัน', 'เมืองเชียงใหม่', 'บางกรวย'];
+
+/** A real postal code close to what was typed: same first 4 digits, or 5 digits with one different. */
+const nearPostal = (v: string) => {
+  if (!/^\d{4,5}$/.test(v) || POSTAL_CODES.includes(v)) return undefined;
+  if (v.length === 4) return POSTAL_CODES.find(c => c.startsWith(v));
+  return POSTAL_CODES.find(c => [...c].filter((d, i) => d !== v[i]).length === 1);
+};
+
+/** A real name that holds what was typed, or is held by it ("กรุงเทพ" → "กรุงเทพมหานคร"). */
+const nearName = (list: string[], v: string) => {
+  const s = v.trim();
+  if (!s || list.includes(s)) return undefined;
+  return list.find(x => x.includes(s) || s.includes(x));
+};
+
+type HintValues = {
+  postal: string;
+  district: string;
+  province: string;
+  soi: string;
+  village: string;
+  remark: string;
+};
+
+function FormHintExample() {
+  const [longText, setLongText] = useState(false);
+  const { register, watch, setValue, formState: { errors } } = useForm<HintValues>({
+    defaultValues: { postal: '', district: '', province: '', soi: '', village: '', remark: '' },
+    mode: 'onTouched',
+  });
+
+  const postal = watch('postal');
+  const district = watch('district');
+  const province = watch('province');
+
+  // Fill the field from a suggestion, and validate it like typing would.
+  const fill = (name: keyof HintValues, value: string) => () =>
+    setValue(name, value, { shouldDirty: true, shouldValidate: true, shouldTouch: true });
+
+  const postalNear = nearPostal(postal);
+  const districtNear = nearName(DISTRICTS, district);
+  const provinceNear = nearName(PROVINCES, province);
+
+  // Readout for the postal field: what applies right now, and what the line shows.
+  const postalShown = errors.postal ? 'error' : postalNear ? 'suggestion' : 'helper';
+
+  return (
+    <section className="page-content flex flex-col gap-4">
+      <div>
+        <h3 className="heading-3">FormHint — the line under a field</h3>
+        <p className="text-subtle text-sm mt-1">
+          One line per field, same place as the error, drawn into the gap: it appears and goes
+          without moving anything. Error &gt; suggestion &gt; helper text — only the first one that
+          applies is shown. Use <code>{'<FormHint error={errors.x}>'}</code> in place of FormErrorMessage.
+        </p>
+      </div>
+
+      <div className="card">
+      <div className="form-grid">
+        {/* 1. All three on one field: helper (always), suggestion (when near a real code), error (wins). */}
+        <div className="flex flex-col">
+          <label className="form-label" htmlFor="hint-postal">1 · Postal code — helper, suggestion, error on one field</label>
+          <Input
+            id="hint-postal"
+            inputMode="numeric"
+            maxLength={5}
+            placeholder="10500"
+            error={!!errors.postal}
+            {...register('postal', {
+              required: 'กรุณากรอกรหัสไปรษณีย์',
+              pattern: { value: /^\d{5}$/, message: 'รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก' },
+            })}
+          />
+          <FormHint error={errors.postal}>
+            {postalNear
+              ? <button type="button" onClick={fill('postal', postalNear)}>หมายถึง {postalNear}?</button>
+              : 'ตัวเลข 5 หลัก เช่น 10500'}
+          </FormHint>
+        </div>
+
+        <p className="text-xs text-subtle">
+          Try: empty → helper · <b>10501</b> → suggestion (valid, but not a real code) ·
+          {' '}<b>1050</b> → error <i>and</i> suggestion both apply, the error wins ·
+          {' '}click the suggestion → it fills and the helper comes back.
+          <br />Now: error {errors.postal ? '✓' : '–'} · suggestion {postalNear ? '✓' : '–'} → shows <b>{postalShown}</b>
+        </p>
+
+        {/* 2. Narrow columns, like district + province side by side. */}
+        <div className="flex flex-col gap-2">
+          <LabeledCheckbox
+            label="Long helper text in a narrow column"
+            checked={longText}
+            onChange={(e) => setLongText(e.target.checked)}
+          />
+          <div className="grid grid-cols-3 gap-3">
+            <div className="flex flex-col min-w-0">
+              <label className="form-label" htmlFor="hint-district">2 · District</label>
+              <Input
+                id="hint-district"
+                placeholder="บางรัก"
+                error={!!errors.district}
+                {...register('district', { required: 'กรุณากรอกเขต/อำเภอ' })}
+              />
+              <FormHint error={errors.district}>
+                {districtNear
+                  ? <button type="button" onClick={fill('district', districtNear)}>หมายถึง {districtNear}?</button>
+                  : longText && 'ใช้ชื่อตามบัตรประชาชน ไม่ต้องใส่คำว่า เขต หรือ อำเภอ นำหน้า'}
+              </FormHint>
+            </div>
+            <div className="flex flex-col min-w-0">
+              <label className="form-label" htmlFor="hint-province">Province</label>
+              <Input
+                id="hint-province"
+                placeholder="กรุงเทพ"
+                error={!!errors.province}
+                {...register('province', { required: 'กรุณากรอกจังหวัด' })}
+              />
+              <FormHint error={errors.province}>
+                {provinceNear && <button type="button" onClick={fill('province', provinceNear)}>หมายถึง {provinceNear}?</button>}
+              </FormHint>
+            </div>
+            <div className="flex flex-col min-w-0">
+              <label className="form-label" htmlFor="hint-soi">Soi</label>
+              <Input id="hint-soi" {...register('soi')} />
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-subtle">
+          Try: province <b>กรุงเทพ</b>, district <b>บางรักใหญ่</b> → suggestions, nothing moves ·
+          set district to <b>บางรัก</b> and tick the box → the helper wraps, and only the lines past the first push this text down.
+        </p>
+
+        {/* 3. Something kept inside the field, under the line: the line takes real space instead of covering it. */}
+        <div className="flex flex-col">
+          <label className="form-label" htmlFor="hint-village">3 · Village — text kept under the field</label>
+          <Input
+            id="hint-village"
+            error={!!errors.village}
+            {...register('village', { minLength: { value: 3, message: 'อย่างน้อย 3 ตัวอักษร' } })}
+          />
+          <FormHint error={errors.village} />
+          <span className="text-xs text-subtle pl-1">Not the last thing in the field → the error takes its own space and pushes this line, never covers it.</span>
+        </div>
+
+        {/* 4. Last field of the grid: its line draws into the grid's padding-bottom, above what follows. */}
+        <div className="flex flex-col">
+          <label className="form-label" htmlFor="hint-remark">4 · Remark — last field, content right after the grid</label>
+          <Input id="hint-remark" placeholder="Type anything" {...register('remark')} />
+          <FormHint>ข้อความนี้อยู่ใน padding-bottom ของ .form-grid ไม่ทับปุ่มข้างล่าง</FormHint>
+        </div>
+      </div>
+      <Button variant="outline" type="button">Content right under the grid</Button>
+      </div>
+    </section>
   );
 }
 

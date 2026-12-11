@@ -145,13 +145,46 @@
         user-select: none;
     }
 
-    .form-error {
-        color: var(--color-danger);
+    /* The one line under a field (FormErrorMessage, FormHint). The negative margin equals
+       one line, so the line draws into the gap below the field and nothing moves when it
+       appears. A second line (long text, narrow column) wraps and pushes what is below. */
+    .form-error,
+    .form-hint {
         font-size: var(--text-control-error, 0.75rem);
         line-height: var(--text-control-error--line-height, 1.4);
         padding-left: var(--spacing-label-x);
         padding-top: 0.125rem;
         margin-bottom: calc(-1 * (var(--text-control-error, 0.75rem) * var(--text-control-error--line-height, 1.4) + 0.125rem));
+        overflow-wrap: anywhere;
+    }
+
+    /* Something else follows inside the same field: take real space instead of covering it. */
+    .form-error:not(:last-child),
+    .form-hint:not(:last-child) {
+        margin-bottom: 0;
+    }
+
+    .form-error {
+        color: var(--color-danger);
+    }
+
+    .form-hint {
+        color: var(--color-form-hint, var(--color-subtle));
+    }
+
+    /* A button in a hint (a suggestion that fills the field) reads as a link in the same line. */
+    .form-hint :where(button) {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: var(--color-form-hint-action, var(--color-primary-fg, var(--color-primary)));
+        cursor: pointer;
+        text-align: inherit;
+    }
+
+    .form-hint :where(button):hover {
+        text-decoration: underline;
     }
 
     /* Input with icons */
