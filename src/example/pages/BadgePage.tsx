@@ -5,12 +5,37 @@ import { ExamplePageHeader } from '../ExamplePageHeader';
 const colors = ['default', 'primary', 'secondary', 'success', 'danger', 'warning', 'info'] as const;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
+// Words for checking where a font sits in a badge: Thai with no mark above, with a vowel
+// above, with a vowel and a tone mark stacked, with a vowel below, and Latin.
+const fontCheckWords = ['งาน', 'ใช้งาน', 'ยังใช้ได้', 'มีเครื่องฝาก', 'กู้คืน', 'H', 'Approved', '12'] as const;
+
 export function BadgePage() {
   return (
     <div className="page-content">
       <ExamplePageHeader title="Badge" />
       <div className="grid gap-4">
         <h1 className="heading-1">Badge</h1>
+
+        {/* Font check */}
+        <section data-font-check>
+          <h3 className="heading-3 mb-1">Font check</h3>
+          <p className="text-subtle text-small mb-3">
+            Pick a font in the user menu (Settings, Font). Its values come from <code>src/example/styles/fonts/</code>.
+            In one row every word sits on one baseline; the capital H is the reference for the middle.
+          </p>
+          <div className="grid gap-3">
+            {sizes.map((s) => (
+              <div key={s} className="flex gap-2 flex-wrap items-center" data-font-check-row={s}>
+                <span className="text-small text-subtle w-8">{s}</span>
+                {fontCheckWords.map((w) => (
+                  <Badge key={w} size={s} color="success">{w}</Badge>
+                ))}
+                <Badge size={s} color="warning" startIcon={<AlertTriangle />}>มีเครื่องฝาก</Badge>
+                <Badge size={s} color="success" startIcon={<Check />}>ใช้งาน</Badge>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Solid variant */}
         <section>

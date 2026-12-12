@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    height: 1.25rem;
+    height: 1.5rem;
     padding: 0 0.5rem;
     box-sizing: border-box;
     border-radius: var(--radius-badge, 9999px);
@@ -17,14 +17,25 @@
     vertical-align: middle;
 }
 
-/* Content wrapper — handles text-shift-y without affecting icons.
-   --badge-text-top moves the words as a place in the layout, which the browser rounds
-   together with the badge; a theme sets it per size and [data-text] for its own font. */
+/* Where the words sit, per font.
+   A project sets one value per badge size for its font, in px, beside --text-shift-y:
+       --badge-text-top-xs / -sm / -md / -lg
+   The values for each font are kept in src/example/styles/fonts/<font>.css; copy the
+   block for the font the project uses. A size the project has not set uses the
+   project's --text-shift-y, so a project that set nothing sits where it sat before.
+   --badge-text-top is the value one badge ends up with; a rule on a badge may still
+   set it directly (by [data-text], say). It moves the words by `top`, a place in the
+   layout, and never the icon. */
+.badge    { --badge-text-top: var(--badge-text-top-md, var(--text-shift-y, 0px)); }
+.badge-xs { --badge-text-top: var(--badge-text-top-xs, var(--text-shift-y, 0px)); }
+.badge-sm { --badge-text-top: var(--badge-text-top-sm, var(--text-shift-y, 0px)); }
+.badge-lg { --badge-text-top: var(--badge-text-top-lg, var(--text-shift-y, 0px)); }
+
+/* Content wrapper */
 .badge-content {
     align-self: center;
     position: relative;
     top: var(--badge-text-top, 0px);
-    transform: translateY(var(--text-shift-y, 0px));
 }
 
 .badge-content:empty { display: none; }
@@ -34,7 +45,6 @@
     align-self: center;
     position: relative;
     top: var(--badge-text-top, 0px);
-    transform: translateY(var(--text-shift-y, 0px));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -64,8 +74,8 @@
 /* ── Icon-only — square badges with no padding ────────────────────── */
 
 .badge-icon-only {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     min-width: unset;
     padding: 0;
 }
@@ -76,13 +86,13 @@
 }
 
 .badge-sm.badge-icon-only {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 .badge-lg.badge-icon-only {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
 }
 
 /* ── Sizes ─────────────────────────────────────────────────────────── */
@@ -100,8 +110,12 @@
     height: 0.5rem;
 }
 
+/* Heights go 16 / 20 / 24 / 28px (xs / sm / md / lg). They were 16 / 18 / 20 / 24: 18px on
+   a 125% or 175% screen is 22.5 or 31.5 screen pixels, so the browser drew sm a pixel
+   taller or shorter from one place to the next. A multiple of 4px is whole pixels on
+   both of those screens. */
 .badge-sm {
-    height: 1.125rem;
+    height: 1.25rem;
     padding-left: 0.4375rem;
     padding-right: 0.4375rem;
     font-size: 0.6875rem;
@@ -114,7 +128,7 @@
 }
 
 .badge-lg {
-    height: 1.5rem;
+    height: 1.75rem;
     padding-left: 0.625rem;
     padding-right: 0.625rem;
     font-size: 0.875rem;

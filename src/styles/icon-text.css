@@ -11,7 +11,7 @@
     max-width: 100%;
 }
 
-/* Text — moved by --text-shift-y so the glyphs centre on the icon (same as .badge-content) */
+/* Text — moved by --text-shift-y so the glyphs centre on the icon (the badge has its own --badge-text-top) */
 .icon-text-label {
     align-self: center;
     transform: translateY(var(--text-shift-y, 0px));

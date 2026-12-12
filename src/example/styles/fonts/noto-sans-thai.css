@@ -1,0 +1,37 @@
+/* Noto Sans Thai: the values tsp-form needs for this font.
+   font-family: "Noto Sans Thai", sans-serif
+   Copy the :root block below into the project's src/styles/typography.css.
+
+   Status
+   --text-shift-y, --text-shift-y-input : in use in frontend-tsp-form.
+   --badge-text-top-*                    : measured 2026-12-12 on real 125% and 175% screens,
+                                           waiting for approval by eye.
+
+   How the badge values were found
+   One value per size, the same for every word, so the words of badges side by side sit
+   on one baseline. The value puts a capital H in the middle of the badge. Thai marks
+   above the consonant rise over that middle, as the accent of E-acute does.
+   Measured on a real 125% screen and a real 175% screen, at 8 places a badge can land on
+   (each 1/8 screen pixel lower than the last), counting the screen-pixel rows above the
+   H and under it.
+   The H cannot sit exactly in the middle: the badge is 20/25/30/35 rows tall on 125% and
+   28/35/42/49 on 175%, the H is 9/10/11/13 and 13/14/15/18 rows, and the rows left over
+   are an odd number (all but lg on 125%). So one side gets 1 row more than the other.
+   The value here keeps it at that 1 row at all 8 places on both screens, and as often
+   above as under. Values that do so: xs 0.45-0.8, sm 0.6-0.85, md 0.4-0.9, lg 0.8-0.85.
+   They are px and not em because the browser rounds the font's ascent and descent to
+   whole pixels at each font size, so the move a size needs does not grow with the size.
+   Measured with weight 500, the weight of a badge.
+
+   MEASURE ON THE REAL SCREEN. A browser told to emulate another screen scale (Playwright
+   deviceScaleFactor) still lays the page out for the scale of the screen its window is
+   on and only enlarges the result: a 1px border stays 0.8px in a window on a 125% screen
+   whatever scale is emulated. Rows then land on fractions a real screen never has. */
+:root {
+    --text-shift-y: .06em;          /* Button, Select, IconText, side menu */
+    --text-shift-y-input: .05em;    /* <input> and other fixed-height controls */
+    --badge-text-top-xs: 0.7px;     /* badge 16px tall, words 10px */
+    --badge-text-top-sm: 0.7px;     /* badge 20px tall, words 11px */
+    --badge-text-top-md: 0.7px;     /* badge 24px tall, words 12px */
+    --badge-text-top-lg: 0.8px;     /* badge 28px tall, words 14px */
+}

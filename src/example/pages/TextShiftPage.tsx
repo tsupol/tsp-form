@@ -24,7 +24,8 @@ export function TextShiftPage() {
         <h1 className="heading-1">Text Shift Adjusting</h1>
         <p className="text-subtle">
           Verifies vertical text alignment across Input, Select, Button, and Badge at each size.
-          The <code>--text-shift-y</code> variable compensates for font baseline offset.
+          The <code>--text-shift-y</code> variable compensates for font baseline offset in Input, Select and Button;
+          a Badge is moved only by its own <code>--badge-text-top</code>.
         </p>
 
         {/* SM row */}

@@ -1,0 +1,16 @@
+/* Anuphan: the values tsp-form needs for this font.
+   font-family: "Anuphan", sans-serif
+   Copy the :root block below into the project's src/styles/typography.css.
+
+   Status: NOT TRIED YET. Only the structure is here.
+   --text-shift-y, --text-shift-y-input : 0, as the projects on Anuphan have today.
+   --badge-text-top-*                    : not measured. Left out, so a badge uses
+                                           --text-shift-y (0) and sits where it does today. */
+:root {
+    --text-shift-y: .0em;           /* Button, Select, IconText, side menu */
+    --text-shift-y-input: .0em;     /* <input> and other fixed-height controls */
+    /* --badge-text-top-xs: ;
+       --badge-text-top-sm: ;
+       --badge-text-top-md: ;
+       --badge-text-top-lg: ; */
+}

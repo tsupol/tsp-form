@@ -28,6 +28,7 @@ import { useTranslation } from 'react-i18next';
 import './example.css';
 import './styles/typography.css';
 import './styles/layout.css';
+import { FONTS, applyFont, initFont, storedFont, type FontKey } from './fonts';
 
 import { ContextMenuPage } from './pages/ContextMenuPage';
 import { CarouselPage } from './pages/CarouselPage';
@@ -66,6 +67,9 @@ import { PurchaseOrdersExample } from './pages/page-examples/PurchaseOrdersExamp
 import { AssetsExample } from './pages/page-examples/AssetsExample';
 import { UsersExample } from './pages/page-examples/UsersExample';
 import { PageExamplesLayout } from './pages/page-examples/PageExamplesLayout';
+
+// Font of the example: the values of each font are in styles/fonts/
+initFont();
 
 // Theme hook
 type Theme = 'light' | 'dark' | 'system';
@@ -107,6 +111,7 @@ function UserMenu({ collapsed }: { collapsed: boolean }) {
   const { addSnackbar } = useSnackbarContext();
   const { theme, setTheme } = useTheme();
   const { i18n } = useTranslation();
+  const [font, setFont] = useState<FontKey>(storedFont);
 
   const handleAction = (action: string) => {
     addSnackbar({ message: action });
@@ -164,6 +169,16 @@ function UserMenu({ collapsed }: { collapsed: boolean }) {
               label="System"
               onClick={() => handleTheme('system')}
             />
+          </SubMenu>
+          <SubMenu label="Font">
+            {(Object.keys(FONTS) as FontKey[]).map((key) => (
+              <MenuItem
+                key={key}
+                rightIcon={font === key ? <Checkmark width={14} height={14} /> : undefined}
+                label={FONTS[key].label}
+                onClick={() => { applyFont(key); setFont(key); setOpen(false); }}
+              />
+            ))}
           </SubMenu>
           <SubMenu label="Language">
             <MenuItem
