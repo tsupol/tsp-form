@@ -14,11 +14,17 @@
    Measured on a real 125% screen and a real 175% screen, at 8 places a badge can land on
    (each 1/8 screen pixel lower than the last), counting the screen-pixel rows above the
    H and under it.
-   The H cannot sit exactly in the middle: the badge is 20/25/30/35 rows tall on 125% and
-   28/35/42/49 on 175%, the H is 9/10/11/13 and 13/14/15/18 rows, and the rows left over
-   are an odd number (all but lg on 125%). So one side gets 1 row more than the other.
-   The value here keeps it at that 1 row at all 8 places on both screens, and as often
-   above as under. Values that do so: xs 0.45-0.8, sm 0.6-0.85, md 0.4-0.9, lg 0.8-0.85.
+   Badges are 16 / 18 / 20 / 24px tall: 20 / 22.5 / 25 / 30 rows on 125% and
+   28 / 31.5 / 35 / 42 on 175%. The H is 9 / 10 / 11 / 13 and 13 / 14 / 15 / 18 rows.
+   Where the rows left over are an even number (md on both screens, lg on 175%) the H
+   sits exactly in the middle; elsewhere one side gets 1 row more than the other. sm is
+   not a whole number of rows, so the browser draws it 22 or 23 (31 or 32) rows tall by
+   place, and no value can fix that. The values here keep every size within that 1 row
+   at all 8 places on both screens:
+       xs  175%: 8/13/7 or 7/13/8      125%: 5/9/6 or 6/9/5
+       sm  175%: 8/14/9 to 9/14/9      125%: 6/10/6 or 7/10/6
+       md  175%: 10/15/10 (7 of 8)     125%: 7/11/7 (7 of 8)
+       lg  175%: 12/18/12 (8 of 8)     125%: 8/13/9 or 9/13/8
    They are px and not em because the browser rounds the font's ascent and descent to
    whole pixels at each font size, so the move a size needs does not grow with the size.
    Measured with weight 500, the weight of a badge.
@@ -26,12 +32,14 @@
    MEASURE ON THE REAL SCREEN. A browser told to emulate another screen scale (Playwright
    deviceScaleFactor) still lays the page out for the scale of the screen its window is
    on and only enlarges the result: a 1px border stays 0.8px in a window on a 125% screen
-   whatever scale is emulated. Rows then land on fractions a real screen never has. */
+   whatever scale is emulated. Rows then land on fractions a real screen never has.
+   Headless Chrome started with --force-device-scale-factor=1.75 (no emulation, viewport
+   null) does give the rows of the real screen: checked against the real 4K, 2026-12-13. */
 :root {
     --text-shift-y: .06em;          /* Button, Select, IconText, side menu */
     --text-shift-y-input: .05em;    /* <input> and other fixed-height controls */
     --badge-text-top-xs: 0.7px;     /* badge 16px tall, words 10px */
-    --badge-text-top-sm: 0.7px;     /* badge 20px tall, words 11px */
-    --badge-text-top-md: 0.7px;     /* badge 24px tall, words 12px */
-    --badge-text-top-lg: 0.8px;     /* badge 28px tall, words 14px */
+    --badge-text-top-sm: 0.6px;     /* badge 18px tall, words 11px */
+    --badge-text-top-md: 0.7px;     /* badge 20px tall, words 12px */
+    --badge-text-top-lg: 0.9px;     /* badge 24px tall, words 14px */
 }

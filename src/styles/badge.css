@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    height: 1.5rem;
+    height: 1.25rem;
     padding: 0 0.5rem;
     box-sizing: border-box;
     border-radius: var(--radius-badge, 9999px);
@@ -74,8 +74,8 @@
 /* ── Icon-only — square badges with no padding ────────────────────── */
 
 .badge-icon-only {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
     min-width: unset;
     padding: 0;
 }
@@ -86,13 +86,13 @@
 }
 
 .badge-sm.badge-icon-only {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.125rem;
+    height: 1.125rem;
 }
 
 .badge-lg.badge-icon-only {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 /* ── Sizes ─────────────────────────────────────────────────────────── */
@@ -110,12 +110,12 @@
     height: 0.5rem;
 }
 
-/* Heights go 16 / 20 / 24 / 28px (xs / sm / md / lg). They were 16 / 18 / 20 / 24: 18px on
-   a 125% or 175% screen is 22.5 or 31.5 screen pixels, so the browser drew sm a pixel
-   taller or shorter from one place to the next. A multiple of 4px is whole pixels on
-   both of those screens. */
+/* Heights are 16 / 18 / 20 / 24px (xs / sm / md / lg). 0.11.6 made them 16 / 20 / 24 / 28
+   and the screens of the projects looked wrong with the taller sm, so they are back.
+   Known cost of 18px: on a 125% or 175% screen it is 22.5 or 31.5 screen pixels, so the
+   browser draws sm a pixel taller or shorter from one place to the next. */
 .badge-sm {
-    height: 1.25rem;
+    height: 1.125rem;
     padding-left: 0.4375rem;
     padding-right: 0.4375rem;
     font-size: 0.6875rem;
@@ -128,7 +128,7 @@
 }
 
 .badge-lg {
-    height: 1.75rem;
+    height: 1.5rem;
     padding-left: 0.625rem;
     padding-right: 0.625rem;
     font-size: 0.875rem;
