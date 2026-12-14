@@ -11,10 +11,20 @@
     max-width: 100%;
 }
 
-/* Text — moved by --text-shift-y so the glyphs centre on the icon (the badge has its own --badge-text-top) */
+/* Text — moved down by --text-shift-y so the glyphs centre on the icon (the badge has its own --badge-text-top).
+   It is moved in the layout, not by transform, and it is the box's baseline, so an IconText in a
+   baseline row (flex items-baseline) puts its words on the same baseline as plain text beside it:
+   - align-self: baseline — the label, not the first item (the icon), gives the box its baseline.
+     With only the label taking part, it sits at the top of the line, which is where centre puts it
+     too, because the label is at least as tall as the icon (see padding-block).
+   - margin-top / -bottom — move the words down without changing the box's height.
+   - padding-block — an icon taller than the line (--icon-text-icon-size: 18px on text-xs) would leave
+     the label at the top; this makes the label as tall as the icon so the words stay centred. */
 .icon-text-label {
-    align-self: center;
-    transform: translateY(var(--text-shift-y, 0px));
+    align-self: baseline;
+    margin-top: var(--text-shift-y, 0px);
+    margin-bottom: calc(var(--text-shift-y, 0px) * -1);
+    padding-block: max(0px, calc((var(--icon-text-icon-size, 1em) - 1lh) / 2));
 }
 
 .icon-text-label:empty { display: none; }

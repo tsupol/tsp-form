@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { IconText } from '../../components/IconText';
 import { Badge } from '../../components/Badge';
 import { Switch } from '../../components/Switch';
-import { Phone, Smartphone, User, ExternalLink, Copy, Check, X } from 'lucide-react';
+import { Phone, Smartphone, User, ExternalLink, Copy, Check, X, CalendarDays, Clock, Wallet } from 'lucide-react';
 import { ExamplePageHeader } from '../ExamplePageHeader';
 
 const sizes = ['text-xs', 'text-sm', 'text-base', 'text-lg'] as const;
@@ -78,6 +78,77 @@ export function IconTextPage() {
             <p className="text-sm">
               In running text: call <IconText className="text-xs" startIcon={<Phone />}>085-816-2403</IconText> before the visit.
             </p>
+          </div>
+        </section>
+
+        {/* Beside plain text, one baseline */}
+        <section>
+          <h3 className="heading-3 mb-3">Beside plain text, one baseline</h3>
+          <p className="text-subtle text-sm mb-3">
+            In a <code>flex items-baseline</code> row the words of an IconText sit on the same baseline as plain
+            text beside it, in any size, with the icon before or after them, and the icon stays centred on its own words.
+          </p>
+          <div className="card grid gap-2" data-testid="icon-text-baseline">
+            {[
+              { label: 'No icon', who: false, day: false, time: false },
+              { label: 'Small text with icons', who: true, day: false, time: true },
+              { label: 'Big word with icon', who: false, day: true, time: false },
+              { label: 'Icon on every piece', who: true, day: true, time: true },
+            ].map((r) => (
+              <div key={r.label} className="grid grid-cols-[10rem_1fr] items-center gap-3">
+                <span className="text-xs text-subtle">{r.label}</span>
+                <div className="flex items-baseline gap-x-3 gap-y-1 flex-wrap px-3 py-2 rounded-md border border-success-border text-subtle" data-baseline-row>
+                  {r.who
+                    ? <IconText className="text-sm" startIcon={<User />}>พนักงานส่งแทนลูกค้า</IconText>
+                    : <span className="text-sm">พนักงานส่งแทนลูกค้า</span>}
+                  {r.day
+                    ? <IconText className="text-lg font-bold text-success-fg" startIcon={<CalendarDays />}>วันนี้</IconText>
+                    : <span className="text-lg font-bold text-success-fg">วันนี้</span>}
+                  {r.time
+                    ? <IconText className="text-sm tabular-nums" endIcon={<Clock />}>15:55 · 14 ธ.ค. 2026</IconText>
+                    : <span className="text-sm tabular-nums">15:55 · 14 ธ.ค. 2026</span>}
+                </div>
+              </div>
+            ))}
+            <div className="grid grid-cols-[10rem_1fr] items-center gap-3">
+              <span className="text-xs text-subtle">Icon smaller than the text</span>
+              <div className="flex items-baseline gap-2 text-sm px-3 py-2 rounded-md border border-line" data-baseline-row>
+                <IconText className="font-medium [--icon-text-icon-size:12px] [--icon-text-gap:8px]" startIcon={<Wallet />}>ภาระหนี้</IconText>
+                <span className="tabular-nums font-medium">2 → 4</span>
+                <span className="text-subtle">เปลี่ยนคะแนน</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Icon + text, then a Badge */}
+        <section>
+          <h3 className="heading-3 mb-3">Icon + text, then a Badge</h3>
+          <div className="card grid gap-3">
+            <div className="flex items-center gap-2">
+              <IconText
+                className="font-semibold tabular-nums"
+                endIcon={copied === 'SS-2612-002602-1' ? <Check /> : <Copy />}
+                onEndIconClick={() => copy('SS-2612-002602-1')}
+                endIconLabel="คัดลอก"
+              >
+                SS-2612-002602-1
+              </IconText>
+              <Badge size="sm" color="warning">รอตรวจ</Badge>
+              <Badge size="sm" variant="outline">WEB</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <IconText className="font-semibold" startIcon={<User />}>พนักงานส่งแทนลูกค้า</IconText>
+              <Badge size="sm" color="warning">รอตรวจ</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <IconText className="text-sm" startIcon={<Clock />}>15:55 · 14 ธ.ค. 2026</IconText>
+              <Badge size="sm" color="success">วันนี้</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <IconText className="text-xs text-subtle" startIcon={<User />}>ui_branch_manager_b1</IconText>
+              <Badge size="xs" color="info">สาขา A1</Badge>
+            </div>
           </div>
         </section>
 

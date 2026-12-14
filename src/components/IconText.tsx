@@ -47,7 +47,9 @@ function IconSlot({ icon, onClick, label }: { icon: ReactNode; onClick?: IconCli
 
 /**
  * Icon + text on one line, centred the way Badge centres them, with no box:
- * no background, border, padding or fixed height. Colour and font size come
+ * no background, border, padding or fixed height. In a baseline row
+ * (`flex items-baseline`) its words sit on the same baseline as plain text
+ * beside it, whatever their sizes. Colour and font size come
  * from the surrounding text or className (`text-xs text-subtle`), and the icon
  * scales with the font. Either icon can be a button (copy, open, call); with no
  * children it is an icon on its own.
