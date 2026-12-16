@@ -248,6 +248,14 @@
         transform: translateY(var(--text-shift-y, 0px));
     }
 
+    /* renderValue's output: one line, cut with … (the flex parent can't do it for an element child) */
+    .select-value-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     .form-control-sm.select .select-value {
         padding: 0.125rem 0;
     }

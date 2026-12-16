@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Select, type Option, type SelectItem } from '../../components/Select';
-import { Apple, Cherry, Grape, Citrus, Banana, Leaf, Globe, Star } from 'lucide-react';
+import { Apple, Cherry, Grape, Citrus, Banana, Leaf, Globe, Star, Shield, Code, Palette, Briefcase, type LucideIcon } from 'lucide-react';
+import { IconText } from '../../components/IconText';
 import { AsyncSelectSection } from '../custom-page-sections/AsyncSelectSection';
 import { UnstyledSelectSection } from '../custom-page-sections/UnstyledSelectSection';
 import { ExamplePageHeader } from '../ExamplePageHeader';
@@ -38,6 +39,8 @@ const userOptions: Option[] = [
   { value: 'dave', label: 'Dave Brown' },
   { value: 'eve', label: 'Eve Davis' },
 ];
+
+const roleIcon: Record<string, LucideIcon> = { Admin: Shield, Developer: Code, Designer: Palette, Manager: Briefcase };
 
 const userMeta: Record<string, { role: string; email: string; status: 'online' | 'away' | 'offline' }> = {
   alice: { role: 'Admin', email: 'alice@example.com', status: 'online' },
@@ -314,7 +317,7 @@ export function SelectPage() {
         {/* Custom renderOption - user list */}
         <div className="card space-y-3">
           <h2 className="heading-3">Custom Option Rendering</h2>
-          <p className="text-sm text-subtle">Use <code>renderOption</code> to fully customize how dropdown items look.</p>
+          <p className="text-sm text-subtle">Use <code>renderOption</code> to fully customize how dropdown items look, and <code>renderValue</code> for the picked value shown in the field.</p>
 
           <div className="flex flex-col gap-1">
             <label className="form-label">User picker</label>
@@ -348,6 +351,18 @@ export function SelectPage() {
                       </div>
                     </div>
                   </div>
+                );
+              }}
+              renderValue={(option) => {
+                // The picked value: the name leads; the role follows in the subtle colour with its own icon.
+                // IconText `truncate` on the role: in a narrow field the role is cut with …, the name stays whole.
+                const role = userMeta[option.value].role;
+                const RoleIcon = roleIcon[role];
+                return (
+                  <span className="flex items-baseline gap-2 min-w-0">
+                    <span className="shrink-0">{option.label}</span>
+                    <IconText truncate className="text-subtle" startIcon={<RoleIcon />}>{role}</IconText>
+                  </span>
                 );
               }}
             />

@@ -74,6 +74,7 @@ interface SelectProps {
   maxSelect?: number; // Maximum number of selectable items in multi mode
   showSelectedInList?: boolean; // Show selected items in dropdown with highlight instead of removing them (default false)
   renderOption?: (option: Option, state: { selected: boolean }) => ReactNode; // Custom option renderer
+  renderValue?: (option: Option) => ReactNode; // Custom renderer for the picked value's text, one line (single select, no chip; ignored with `multiple`/`chipDisplay`). The option's icon still shows before it, and the result is cut with … when too long. `label` stays plain text: it is what search matches and what the open field shows while typing.
   chipOverflow?: 'collapse' | 'wrap'; // 'collapse' (default): keep chips on one line, surplus becomes a "+N" counter. 'wrap': grow the control to as many lines as needed.
 }
 
@@ -105,6 +106,7 @@ export function Select({
   maxSelect,
   showSelectedInList = false,
   renderOption,
+  renderValue,
   chipOverflow = 'collapse',
 }: SelectProps) {
   const sizeClass = size === "xs" ? "form-control-xs" : size === "sm" ? "form-control-sm" : size === "lg" ? "form-control-lg" : undefined;
@@ -549,7 +551,9 @@ export function Select({
         selectedOptions.length > 0 && !isOpen && (
           <span className="select-value">
             {selectedOptions[0].icon && <span className="select-option-icon">{selectedOptions[0].icon}</span>}
-            {selectedOptions[0].label}
+            {renderValue
+              ? <span className="select-value-text">{renderValue(selectedOptions[0])}</span>
+              : selectedOptions[0].label}
           </span>
         )
       )}
