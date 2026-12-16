@@ -73,6 +73,130 @@
     margin-top: 0.125rem;
 }
 
+/* ── Body, actions, dismiss ───────────────────────────────────────── */
+/* .alert > [icon] + .alert-body + [.alert-dismiss]
+   .alert-body  > .alert-content (title, description) + .alert-actions (buttons)
+
+   .alert-body is the container `alert`. Below 22rem of body width the actions
+   go under the text, left-aligned with the title; from 22rem they sit beside it.
+   The breakpoint is the body's own width, never the screen's. Tailwind can
+   reach the same container: `@min-[22rem]/alert:flex-col`.
+
+   Put the primary button first: it leads a row and tops a column.
+   Modifiers on .alert:
+     .alert-actions-top          beside: first button centred on the title's line (default: centred on the text)
+     .alert-actions-side-row     beside: buttons in a row (default: a column, all as wide as the widest)
+     .alert-actions-under-column under: buttons in a column (default: a row that wraps)
+
+   The body takes no width from its content (inline-size containment), so the
+   alert must get its width from its parent (block flow, flex: 1, width: 100%). */
+
+.alert-body {
+    flex: 1 1 0%;
+    min-width: 0;
+    container-name: alert;
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    /* The text never moves: its title stays level with the icon. */
+    align-items: flex-start;
+    column-gap: 1rem;
+    row-gap: 0.625rem;
+}
+
+.alert-content {
+    min-width: 0;
+}
+
+.alert-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Under the text */
+@container alert (width < 22rem) {
+    .alert-content {
+        flex: 1 1 100%;
+    }
+
+    .alert-actions {
+        flex: 0 1 auto;
+        min-width: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .alert-actions-under-column .alert-actions {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+    }
+}
+
+/* Beside the text */
+@container alert (width >= 22rem) {
+    .alert-content {
+        flex: 1 1 0%;
+    }
+
+    /* Trimmed by (title line - button height) / 2 on each side, so a button
+       takes no more height than the title line: centred on a one-line title
+       it neither pushes the text down nor sits low. Tuned for size="sm"
+       buttons; for another size set --height-alert-action. A column taller
+       than the text hangs below it; the text stays put. */
+    .alert-actions {
+        flex: none;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        align-self: center;
+        margin-top: calc((1.5em - var(--height-alert-action, var(--height-control-sm, 1.75rem))) / 2);
+        margin-bottom: calc((1.5em - var(--height-alert-action, var(--height-control-sm, 1.75rem))) / 2);
+    }
+
+    /* Top: the first button centred on the title's first line */
+    .alert-actions-top .alert-actions {
+        align-self: flex-start;
+        margin-bottom: 0;
+    }
+
+    .alert-actions-side-row .alert-actions {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.alert-dismiss {
+    flex-shrink: 0;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    /* centre on the title's first line, sit in the padding corner */
+    margin-top: -0.125rem;
+    margin-right: -0.375rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-alert-dismiss, 0.25rem);
+    background: none;
+    color: inherit;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+}
+
+.alert-dismiss:hover {
+    opacity: 1;
+}
+
+.alert-dismiss svg {
+    width: 1rem;
+    height: 1rem;
+}
+
 /* ── Snackbar integration ─────────────────────────────────────────── */
 /* Strip redundant styling when alert is inside a snackbar */
 
@@ -83,6 +207,32 @@
     background: transparent;
     box-shadow: none;
     font-size: inherit;
+}
+
+/* A snackbar is sized by its content (a fixed stack, max 20rem), so the body
+   cannot be a size container there: it would give the snackbar no width.
+   At 20rem the actions always go under the text, so no query is needed. */
+.snackbar-item .alert-body {
+    container-type: normal;
+}
+
+.snackbar-item .alert-content {
+    flex: 1 1 100%;
+}
+
+.snackbar-item .alert-actions {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.snackbar-item-content > span:has(> .alert) {
+    flex: 1;
+    min-width: 0;
+}
+
+/* The snackbar has its own close button */
+.snackbar-item .alert-dismiss {
+    display: none;
 }
 
 } /* end @layer components */
